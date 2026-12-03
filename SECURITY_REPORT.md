@@ -1,5 +1,25 @@
 # Security report
 
+## 2026-12-03 · `feat/static-demo` (public static demo)
+
+**Verdict: 🟡 Approved with risks.** No high findings. No new server code or routes.
+
+| Check | Result |
+| --- | --- |
+| `pytest` (77 tests, includes a safety check of the built demo) | ✅ Pass |
+| `node --test` (5 tests) | ✅ Pass |
+| `bandit`, `pip-audit`, `scan_exposed_files.sh`, `gitleaks` (history and built files) | ✅ Pass |
+| Chromium, 1100 and 390 px, XSS payload in text fields | ✅ Shown as text; no errors, external requests or overflow |
+| `semgrep` | ⚪ Not verified locally; CI runs it |
+| OWASP ZAP, published headers and TLS | ⚪ Not verified (not published yet) |
+
+| ID | Severity | Residual risk |
+| --- | --- | --- |
+| D1 | Low | GitHub Pages cannot send headers, so there is no `frame-ancestors` protection; the demo has no accounts or sensitive actions |
+| D2 | Low | `localStorage` is shared by all `hsoja.github.io` sites; it only holds sample home ids |
+
+## Previous reports
+
 ## 2026-12-03 · `feat/business-concept`
 
 **Verdict: 🟡 Approved with risks** (the residual risks of the report below still apply). New: `/compare`, `/for-agents` and a payment estimate. All are `GET`, store nothing and call no external service.
