@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homes | Gloz demo</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/gloz.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/logic.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="browse">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="demo-bar">Demo with fictional homes. No accounts, no payments, nothing is sent anywhere.</p>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="index.html"><span class="brand-word">Gloz</span></a>
+    <nav class="demo-nav" aria-label="Main"><a href="index.html" aria-current=page>Homes</a><a href="compare.html">Compare</a><a href="agents.html">For agents</a><a href="https://github.com/Hsoja/Gloz" rel="noopener noreferrer">Code</a></nav>
+  </div></header>
+  <main id="main" class="shell demo-main">
+<noscript><p>This demo needs JavaScript.</p></noscript>
+<h1 class="title-lg">Every home, drawn up clearly.</h1><form id="filters" class="compare-form"><div class="field"><label for="q">Neighbourhood or name</label><input id="q" name="q" type="search" maxlength="60"></div><div class="field"><label for="deal">Looking to</label><select id="deal" name="deal"><option value="">Buy or rent</option><option value="sale">Buy</option><option value="rent">Rent</option></select></div><div class="field"><label for="city">City</label><select id="city" name="city"><option value="">Any city</option><option value="Waterloo">Waterloo</option><option value="Kitchener">Kitchener</option><option value="Guelph">Guelph</option><option value="Toronto">Toronto</option></select></div><div class="field"><label for="maxPrice">Maximum price</label><input id="maxPrice" name="maxPrice" type="number" min="1" max="20000000"></div><div class="field"><label for="sort">Sort</label><select id="sort" name="sort"><option value="">Featured</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select></div></form><p id="count" role="status"></p><div id="results" class="card-grid"></div>
+  </main>
+  <footer class="site-footer"><div class="shell">
+    <p>Portfolio project and business concept. No property is for sale or rent and no plan is on sale.</p>
+    <p>Your shortlist is a list of home ids kept only in this browser. "Clear shortlist" on the Compare page deletes it.</p>
+    <p>Privacy and terms (draft, not legally reviewed): this demo collects nothing itself. GitHub, which hosts it, may log visitor IP addresses. Content is provided as an example only.</p>
+  </div></footer>
+</body>
+</html>

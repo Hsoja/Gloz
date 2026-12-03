@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare | Gloz demo</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/gloz.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/logic.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="compare">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="demo-bar">Demo with fictional homes. No accounts, no payments, nothing is sent anywhere.</p>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="index.html"><span class="brand-word">Gloz</span></a>
+    <nav class="demo-nav" aria-label="Main"><a href="index.html">Homes</a><a href="compare.html" aria-current=page>Compare</a><a href="agents.html">For agents</a><a href="https://github.com/Hsoja/Gloz" rel="noopener noreferrer">Code</a></nav>
+  </div></header>
+  <main id="main" class="shell demo-main">
+<noscript><p>This demo needs JavaScript.</p></noscript>
+<h1 class="title-lg">Compare homes</h1><p class="muted">Starts with your shortlist. Pick up to 3.</p><form id="pick" class="compare-form"><div class="field"><label for="home1">Home 1</label><select id="home1" name="home1"><option value="">Choose a home</option></select></div><div class="field"><label for="home2">Home 2</label><select id="home2" name="home2"><option value="">Choose a home</option></select></div><div class="field"><label for="home3">Home 3</label><select id="home3" name="home3"><option value="">Choose a home</option></select></div><button id="clear" type="button" class="btn btn-outline">Clear shortlist</button></form><div id="table-wrap" class="table-wrap"><table id="table" class="compare"></table></div><p id="nothing">Choose homes above to see them side by side.</p>
+  </main>
+  <footer class="site-footer"><div class="shell">
+    <p>Portfolio project and business concept. No property is for sale or rent and no plan is on sale.</p>
+    <p>Your shortlist is a list of home ids kept only in this browser. "Clear shortlist" on the Compare page deletes it.</p>
+    <p>Privacy and terms (draft, not legally reviewed): this demo collects nothing itself. GitHub, which hosts it, may log visitor IP addresses. Content is provided as an example only.</p>
+  </div></footer>
+</body>
+</html>
