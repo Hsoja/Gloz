@@ -13,6 +13,9 @@ Gloz lets people browse houses, condos and lofts for sale or rent in Waterloo, K
 - 🔎 **Search and filters**: by neighbourhood, buy or rent, city, home type, bedrooms and maximum price, with sorting. Filtering happens on the server, so every search has a shareable URL.
 - 🏡 **Listing pages** with photos, key specs, features and a fact sheet.
 - 👤 **Accounts**: sign up, log in, log out, change password and delete your account (and all its data) at any time.
+- ⚖️ **Compare** up to three homes side by side, no account needed, with a shareable link.
+- 🧮 **Payment estimate** on homes for sale (illustrative only; no live rates).
+- 💼 **[Business concept](docs/BUSINESS.md)**: free for seekers, paid plans for agents (not on sale).
 - ❤️ **Saved homes**: save listings with one click and compare them side by side in a table.
 - 📱 **Responsive and accessible**: works from 360 px phones to wide screens, keyboard friendly, visible focus, labelled fields, reduced-motion support (WCAG 2.1 AA as the target).
 - 🔐 **Security first**: see [Security](#security) below.
@@ -33,7 +36,7 @@ Gloz lets people browse houses, condos and lofts for sale or rent in Waterloo, K
 | Database | SQLite (parameterized queries only) |
 | Auth | Argon2id (`argon2-cffi`), hashed server-side session tokens, double-submit CSRF tokens |
 | Frontend | Semantic HTML, custom CSS (no framework), vanilla JavaScript, self-hosted variable fonts |
-| Testing & QA | pytest (64 tests), Bandit, pip-audit, Semgrep, Gitleaks, Playwright (manual browser checks) |
+| Testing & QA | pytest (76 tests), Bandit, pip-audit, Semgrep, Gitleaks, Playwright (manual browser checks) |
 | CI | GitHub Actions with pinned action SHAs and read-only permissions, Dependabot |
 | Deploy | Gunicorn behind Caddy (automatic HTTPS) |
 
@@ -115,7 +118,7 @@ A deeper walkthrough of how a request flows through these modules is in [docs/AR
 ## Tests and security checks
 
 ```bash
-python -m pytest                                         # 64 tests
+python -m pytest                                         # 76 tests
 pip-audit -r requirements-lock.txt                       # known vulnerabilities in dependencies
 bandit -q -r app wsgi.py run.py --severity-level medium  # Python security linter
 bash scripts/scan_exposed_files.sh                       # no secrets or data files tracked by Git
@@ -145,6 +148,7 @@ The threat model and controls are documented in [docs/SECURITY.md](docs/SECURITY
 - [Architecture](docs/ARCHITECTURE.md): modules, request flow, data model and design decisions
 - [Security model](docs/SECURITY.md): threats, controls, key rotation and incident response
 - [Deployment](docs/DEPLOYMENT.md): running in production with Gunicorn and Caddy
+- [Business concept](docs/BUSINESS.md): who it is for and how it could earn money
 - [Credits](docs/CREDITS.md): photos and fonts
 - [Security report](SECURITY_REPORT.md): latest audit results
 

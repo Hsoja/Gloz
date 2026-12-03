@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}For agents{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="shell">
+    <p class="draft-note">Business concept. Nothing here is on sale and no payment or contact details are collected.</p>
+    <h1 class="title-lg">Free for home seekers. Paid tools for agents.</h1>
+    <p class="lede">Buyers and renters search, compare and estimate for free. Independent agents and small brokerages would pay a monthly plan to publish homes and understand which ones get shortlisted.</p>
+  </div>
+</section>
+
+<div class="shell page-body">
+  <div class="plans">
+    <section class="panel" aria-labelledby="plan-seeker">
+      <h2 id="plan-seeker" class="title-sm">Home seeker</h2>
+      <p class="price">$0</p>
+      <ul><li>Search and filters</li><li>Side-by-side comparison</li><li>Payment estimate</li><li>Saved homes with an account</li></ul>
+      <p class="fine-print">Works today in this demo.</p>
+    </section>
+    <section class="panel" aria-labelledby="plan-agent">
+      <h2 id="plan-agent" class="title-sm">Agent</h2>
+      <p class="price">$39/mo</p>
+      <ul><li>Publish up to 15 homes</li><li>Anonymous view and shortlist counts</li><li>A public agent page</li></ul>
+      <p class="fine-print">Planned. Example price, not validated.</p>
+    </section>
+    <section class="panel" aria-labelledby="plan-broker">
+      <h2 id="plan-broker" class="title-sm">Brokerage</h2>
+      <p class="price">$149/mo</p>
+      <ul><li>Unlimited homes</li><li>Team roles and permissions</li><li>Monthly neighbourhood report</li></ul>
+      <p class="fine-print">Planned. Example price, not validated.</p>
+    </section>
+  </div>
+
+  <section class="section-flush prose" aria-labelledby="validate">
+    <h2 id="validate" class="title">What has to be true first</h2>
+    <ul>
+      <li>Local agents say shortlist data would change how they work (interviews, not assumptions).</li>
+      <li>Listings come from a source Gloz is allowed to use.</li>
+      <li>Selling and privacy rules are reviewed before any real customer signs up.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

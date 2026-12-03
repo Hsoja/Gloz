@@ -1,5 +1,22 @@
 # Security report
 
+## 2026-12-03 · `feat/business-concept`
+
+**Verdict: 🟡 Approved with risks** (the residual risks of the report below still apply). New: `/compare`, `/for-agents` and a payment estimate. All are `GET`, store nothing and call no external service.
+
+| Check | Result |
+| --- | --- |
+| `pytest` (76 tests) | ✅ Pass |
+| `bandit --severity-level medium` | ✅ No findings |
+| `pip-audit -r requirements-lock.txt` | ✅ No known vulnerabilities |
+| `gitleaks` (history and working tree) | ✅ No leaks |
+| `scripts/scan_exposed_files.sh` | ✅ Pass |
+| Browser check (Chromium, 1280 and 390 px) | ✅ No console errors or horizontal overflow |
+| `semgrep` | ⚪ Not verified locally (rule registry unreachable); CI runs it |
+| OWASP ZAP | ⚪ Not verified |
+
+## Previous report
+
 **Date:** 2026-11-05 · **Branch:** `feat/restructure-redesign` · **Scope:** full rewrite of the Flask back end and front end, Git history of the public repository.
 
 **Verdict: 🟡 Approved with risks.** No high findings are open. The residual risks below are documented and acceptable for a portfolio demo; they must be addressed before handling real users.

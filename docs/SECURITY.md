@@ -19,6 +19,8 @@ Please don't open a public issue for security problems. Use GitHub's **Report a 
 | Availability | Floods and huge requests (Denial of service) | Per-route rate limits, 16 KB body limit, 429 and 413 responses |
 | Privileges | Hidden routes or admin modes (Elevation of privilege) | No admin role or default accounts, debug off, explicit route list enforced by tests |
 
+**Comparison, payment estimate and agents page:** read-only `GET` pages over public sample data. Query values are allow-listed or range-checked (`app/mortgage.py`, `catalogue.pick`), nothing is stored, no external service is called and the agents page has no form.
+
 **Trust boundaries:** browser → Caddy → Gunicorn/Flask → SQLite. Everything that comes from the browser (forms, query strings, cookies, headers) is untrusted.
 
 ## Controls and where they live

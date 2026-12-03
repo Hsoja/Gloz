@@ -210,6 +210,21 @@ def get_listing(listing_id: str) -> Listing | None:
     return _BY_ID.get(listing_id)
 
 
+MAX_COMPARE = 3
+
+
+def pick(ids: list[str]) -> list[Listing]:
+    """Known listings for the comparison page: no duplicates, at most MAX_COMPARE."""
+    chosen: dict[str, Listing] = {}
+    for listing_id in ids:
+        listing = get_listing(listing_id)
+        if listing is not None:
+            chosen[listing.id] = listing
+        if len(chosen) == MAX_COMPARE:
+            break
+    return list(chosen.values())
+
+
 def featured() -> list[Listing]:
     return [listing for listing in LISTINGS if listing.featured]
 

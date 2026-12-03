@@ -32,6 +32,8 @@
         <a href="{{ url_for('main.listings', deal='sale') }}" {% if ep == 'main.listings' and request.args.get('deal') == 'sale' %}aria-current="page"{% endif %}>Buy</a>
         <a href="{{ url_for('main.listings', deal='rent') }}" {% if ep == 'main.listings' and request.args.get('deal') == 'rent' %}aria-current="page"{% endif %}>Rent</a>
         <a href="{{ url_for('main.listings') }}" {% if ep == 'main.listings' and not request.args.get('deal') %}aria-current="page"{% endif %}>All homes</a>
+        <a href="{{ url_for('main.compare') }}" {% if ep == 'main.compare' %}aria-current="page"{% endif %}>Compare</a>
+        <a href="{{ url_for('main.for_agents') }}" {% if ep == 'main.for_agents' %}aria-current="page"{% endif %}>For agents</a>
         <a href="{{ url_for('main.about') }}" {% if ep == 'main.about' %}aria-current="page"{% endif %}>About</a>
         <span class="nav-divider" aria-hidden="true"></span>
         {% if g.user %}
