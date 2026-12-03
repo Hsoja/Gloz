@@ -3,6 +3,8 @@
 EXPECTED_ROUTES = {
     ("/", "GET"),
     ("/about", "GET"),
+    ("/compare", "GET"),
+    ("/for-agents", "GET"),
     ("/health", "GET"),
     ("/listings", "GET"),
     ("/listings/<listing_id>", "GET"),
@@ -47,7 +49,7 @@ def test_security_headers_present(client):
 
 
 def test_no_inline_scripts_or_styles(client):
-    for path in ["/", "/listings", "/listings/pavilion-house", "/login", "/signup", "/about"]:
+    for path in ["/", "/listings", "/listings/pavilion-house", "/login", "/signup", "/about", "/compare", "/for-agents"]:
         html = client.get(path).get_data(as_text=True)
         assert "<script>" not in html and "<script " not in html.replace('<script src="/static/js/gloz.js" defer>', "")
         assert " style=" not in html

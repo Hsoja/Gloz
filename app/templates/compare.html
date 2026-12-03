@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Compare homes{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="shell">
+    <h1 class="title-lg">Compare homes</h1>
+    <p class="muted">Pick up to {{ slots }} homes. No account needed, and the address of this page can be shared.</p>
+  </div>
+</section>
+
+<div class="shell page-body">
+  <form class="compare-form" method="get" action="{{ url_for('main.compare') }}">
+    {% for slot in range(slots) %}
+    <div class="field">
+      <label for="home-{{ slot }}">Home {{ slot + 1 }}</label>
+      <select id="home-{{ slot }}" name="home">
+        <option value="">Choose a home</option>
+        {% for item in homes %}<option value="{{ item.id }}" {% if chosen|length > slot and chosen[slot].id == item.id %}selected{% endif %}>{{ item.title }} ({{ item.price_label }})</option>{% endfor %}
+      </select>
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit">Compare</button>
+  </form>
+
+  {% if chosen %}
+  <div class="table-wrap">
+    <table class="compare">
+      <caption class="visually-hidden">Selected homes side by side</caption>
+      <thead><tr><th scope="col">Detail</th>{% for item in chosen %}<th scope="col"><a href="{{ url_for('main.listing_detail', listing_id=item.id) }}">{{ item.title }}</a></th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Deal</th>{% for item in chosen %}<td>For {{ item.deal }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Price</th>{% for item in chosen %}<td>{{ item.price_label }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Location</th>{% for item in chosen %}<td>{{ item.area }}, {{ item.city }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Type</th>{% for item in chosen %}<td>{{ item.kind }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Bedrooms</th>{% for item in chosen %}<td>{{ item.beds if item.beds else 'Studio' }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Bathrooms</th>{% for item in chosen %}<td>{{ item.baths_label }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Interior</th>{% for item in chosen %}<td>{{ "{:,}".format(item.sqft) }} sq ft</td>{% endfor %}</tr>
+        <tr><th scope="row">Price per sq ft</th>{% for item in chosen %}<td>${{ "{:,.2f}".format(item.price / item.sqft) }}{{ '/mo' if item.deal == 'rent' }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Features</th>{% for item in chosen %}<td>{{ item.features|join(', ') }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><h2>Nothing to compare yet</h2><p>Choose homes above to see them side by side.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

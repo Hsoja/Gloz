@@ -5,6 +5,7 @@ from __future__ import annotations
 from flask import Blueprint, abort, g, render_template, request
 
 from . import listings as catalogue
+from . import mortgage
 from .db import get_db
 
 bp = Blueprint("main", __name__)
@@ -52,7 +53,31 @@ def listing_detail(listing_id: str):
             is not None
         )
     similar = [x for x in catalogue.LISTINGS if x.id != listing.id and x.city == listing.city][:3]
-    return render_template("listing_detail.html", listing=listing, is_saved=is_saved, similar=similar)
+    estimate = mortgage.estimate(listing.price, request.args) if listing.deal == "sale" else None
+    return render_template(
+        "listing_detail.html",
+        listing=listing,
+        is_saved=is_saved,
+        similar=similar,
+        estimate=estimate,
+        down_options=mortgage.DOWN_PERCENTS,
+        year_options=mortgage.YEARS,
+    )
+
+
+@bp.get("/compare")
+def compare():
+    return render_template(
+        "compare.html",
+        chosen=catalogue.pick(request.args.getlist("home")),
+        homes=catalogue.LISTINGS,
+        slots=catalogue.MAX_COMPARE,
+    )
+
+
+@bp.get("/for-agents")
+def for_agents():
+    return render_template("for_agents.html")
 
 
 @bp.get("/about")

@@ -461,6 +461,13 @@ input::placeholder { color: #7d8ca5; }
 .panel-danger { border-color: #f1c2bd; background: #fffafa; }
 @media (max-width: 860px) { .settings-grid { grid-template-columns: 1fr; } }
 
+/* Compare and plans ---------------------------------------------------------- */
+.compare-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem; align-items: end; margin-bottom: 1.75rem; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 2.5vw, 2rem); }
+.plans ul { margin: 0; padding-left: 1.1rem; }
+@media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
+.page-body { padding-bottom: 4.5rem; }
+
 /* About, legal, errors ------------------------------------------------------ */
 .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: 4.5rem; }
 .about-block .title { margin-bottom: 1rem; font-size: 1.35rem; }
