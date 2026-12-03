@@ -8,6 +8,10 @@ Gloz lets people browse houses, condos and lofts for sale or rent in Waterloo, K
 
 ![Gloz home page with search panel and a floor-plan illustration over a modern house](docs/screenshots/home.jpg)
 
+## Static demo
+
+`python demo/build.py` builds a read-only version in `demo/dist` for GitHub Pages: browse, shortlist, compare, payment estimate, listing preview and a revenue scenario. No accounts, server or external calls.
+
 ## Features
 
 - 🔎 **Search and filters**: by neighbourhood, buy or rent, city, home type, bedrooms and maximum price, with sorting. Filtering happens on the server, so every search has a shareable URL.

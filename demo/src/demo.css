@@ -1,0 +1,7 @@
+.demo-bar { margin: 0; padding: 0.45rem 1rem; text-align: center; background: #fff7e6; color: #7a4a00; font-size: 0.875rem; font-weight: 600; }
+.demo-nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.demo-nav a { text-decoration: none; font-weight: 500; }
+.demo-nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--cobalt); }
+.demo-main { padding-block: 2rem 4rem; }
+.demo-main > h1, .demo-main > p { margin-bottom: 1rem; }
+[hidden] { display: none !important; }
