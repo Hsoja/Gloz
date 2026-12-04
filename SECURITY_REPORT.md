@@ -99,3 +99,7 @@
 ## How to reproduce
 
 See [docs/SECURITY.md](docs/SECURITY.md#controls-and-where-they-live) and the commands in the README under *Tests and security checks*.
+
+## Listing photo replacement (2026-12-03)
+
+Photos (Pexels), listing texts, credits and demo mobile header only. pytest, node tests, bandit (medium+), pip-audit, exposed-file scan and gitleaks passed; demo checked in headless Chromium at 1100 and 390 px with no errors, overflow or external requests. Semgrep not run locally. Flask home hero and README screenshots not re-checked visually.
