@@ -174,3 +174,7 @@ Structuring a Flask app with an application factory and blueprints, designing au
 ## Author
 
 **Katherine Mauricio Gonzalez**, Software Engineering student at Conestoga College, Waterloo, ON.
+
+## License
+
+Source code: [MIT](LICENSE). Fonts and photos keep their own licences and credits.
