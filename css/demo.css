@@ -5,3 +5,7 @@
 .demo-main { padding-block: 2rem 4rem; }
 .demo-main > h1, .demo-main > p { margin-bottom: 1rem; }
 [hidden] { display: none !important; }
+@media (max-width: 560px) {
+  .site-header .header-row { flex-direction: column; justify-content: center; gap: 0.35rem; padding-block: 0.6rem; }
+  .demo-nav { flex-wrap: nowrap; gap: 0.9rem; font-size: 0.9rem; white-space: nowrap; }
+}
