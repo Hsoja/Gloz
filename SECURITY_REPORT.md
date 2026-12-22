@@ -1,8 +1,24 @@
 # Security report
 
+## 2026-12-22 · `feat/fase-2-rentas` (rental demo, phase 2)
+
+**Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Scope: `demo/`, its tests and one CI line that runs the new test. Not pushed, merged or published.
+
+| Check | Result |
+| --- | --- |
+| `pytest`, `node --test demo/tests/*.test.js` (12) | ✅ Pass |
+| Chromium end to end, 1280 and 390 px (105 checks) | ✅ Pass |
+| axe-core, all pages and the owner view | ✅ No violations |
+| `semgrep`, `bandit`, `pip-audit`, `gitleaks` (history), `scan_exposed_files.sh` | ✅ Pass |
+| OWASP ZAP, Firefox, Safari, physical devices, screen reader | ⚪ Not verified |
+
+The simulator, visit, example income and owner panel live in memory only. The simulator has no free-text, file, e-mail or phone fields. No new dependencies, network calls or third-party assets. Diff reviewed by the author only.
+
+27 points (MODE A): Yes 11 · No 1 (14: no `X-Frame-Options`/`nosniff` control on GitHub Pages) · N/A 15 (server). Residual risks D1 and D2 below still apply.
+
 ## 2026-12-22 · `feat/demo-ux-es` (static demo: Spanish UI, filters, map, compare)
 
-**Verdict: 🟡 Approved with risks.** No high findings. Scope: `demo/` and its test; the Flask app is unchanged. MODE A (static, no backend). Not merged and not published.
+**Verdict: 🟡 Approved with risks.** No high findings. Scope: `demo/` and its test; the Flask app is unchanged. MODE A (static, no backend). Later merged (#14) and published on 2026-12-22.
 
 | Check | Result |
 | --- | --- |

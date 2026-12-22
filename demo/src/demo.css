@@ -100,7 +100,7 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 560px) {
   .site-header .header-row { flex-direction: column; justify-content: center; gap: 0.35rem; padding-block: 0.6rem; }
-  .demo-nav { flex-wrap: nowrap; gap: 0.9rem; font-size: 0.9rem; white-space: nowrap; }
+  .demo-nav { justify-content: center; gap: 0 0.9rem; font-size: 0.9rem; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
