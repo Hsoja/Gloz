@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>For agents | Gloz demo</title>
+  <meta name="description" content="Gloz: demo para buscar, filtrar y comparar casas ficticias.">
+  <title>Para agentes | Gloz demo</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/gloz.css">
   <link rel="stylesheet" href="css/demo.css">
+  <script src="js/guard.js"></script>
   <script src="js/data.js" defer></script>
   <script src="js/logic.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body data-page="agents">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <p class="demo-bar">Demo with fictional homes. No accounts, no payments, nothing is sent anywhere.</p>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header"><div class="shell header-row">
     <a class="brand" href="index.html"><span class="brand-word">Gloz</span></a>
-    <nav class="demo-nav" aria-label="Main"><a href="index.html">Homes</a><a href="compare.html">Compare</a><a href="agents.html" aria-current=page>For agents</a><a href="https://github.com/Hsoja/Gloz" rel="noopener noreferrer">Code</a></nav>
+    <nav class="demo-nav" aria-label="Principal"><a href="index.html">Casas</a><a href="compare.html">Comparar</a><a href="agents.html" aria-current=page>Para agentes</a><a href="https://github.com/Hsoja/Gloz" target="_blank" rel="noopener noreferrer">Código</a></nav>
   </div></header>
   <main id="main" class="shell demo-main">
-<noscript><p>This demo needs JavaScript.</p></noscript>
-<h1 class="title-lg">Free for home seekers. Paid tools for agents.</h1><p class="lede">A business concept: nothing on this page is on sale.</p><div class="plans section-flush"><section class="panel"><h2 class="title-sm">Home seeker</h2><p class="price">$0</p><ul><li>Search and filters</li><li>Shortlist and comparison</li><li>Payment estimate</li></ul><p class="fine-print">Works in this demo.</p></section><section class="panel"><h2 class="title-sm">Agent</h2><p class="price">$39/mo</p><ul><li>Up to 15 homes</li><li>Anonymous shortlist counts</li><li>Public agent page</li></ul><p class="fine-print">Planned. Example price, not validated.</p></section><section class="panel"><h2 class="title-sm">Brokerage</h2><p class="price">$149/mo</p><ul><li>Unlimited homes</li><li>Team roles</li><li>Neighbourhood report</li></ul><p class="fine-print">Planned. Example price, not validated.</p></section></div><section class="section-flush"><h2 class="title">Preview a listing</h2><p class="muted">See how a home would look. What you type stays on this screen and is not saved.</p><div class="settings-grid"><form id="builder" class="panel" autocomplete="off"><div class="field"><label for="title">Title</label><input id="title" name="title" type="text" maxlength="60"></div><div class="field"><label for="area">Location (no street address)</label><input id="area" name="area" type="text" maxlength="60"></div><div class="field"><label for="price">Price</label><input id="price" name="price" type="number" min="0" max="20000000"></div></form><div class="panel" aria-live="polite"><p id="pv-price" class="price price-lg"></p><h3 id="pv-title" class="home-card-title"></h3><p id="pv-area" class="muted"></p></div></div></section><section class="section-flush"><h2 class="title">Revenue scenario</h2><form id="scenario" class="compare-form"><div class="field"><label for="agents">Agents paying $39</label><input id="agents" name="agents" type="number" min="0" max="10000" value="25"></div><div class="field"><label for="brokerages">Brokerages paying $149</label><input id="brokerages" name="brokerages" type="number" min="0" max="1000" value="3"></div></form><p id="rev-month" class="price price-lg" role="status"></p><p id="rev-year" class="muted"></p><p class="fine-print">Simple multiplication to explore the idea. It is not a forecast and there are no customers.</p></section><section class="section-flush prose"><h2 class="title">Next steps before charging anyone</h2><ol><li>Interview local agents about how they track buyer interest.</li><li>Confirm which listing data may legally be used.</li><li>Review privacy and consumer-protection duties.</li><li>Then add agent accounts and hosted checkout.</li></ol></section>
+<noscript><p>Esta demo necesita JavaScript.</p></noscript>
+<p id="live" class="live" role="status"></p>
+<h1 class="title-lg">Gratis para quien busca. Herramientas de pago para agentes.</h1><p class="lede">Un concepto de negocio: nada de esta página está a la venta.</p><div class="plans section-flush"><section class="panel"><h2 class="title-sm">Buscador</h2><p class="price">$0</p><ul><li>Búsqueda y filtros</li><li>Favoritos y comparador</li><li>Calculadora de pago</li></ul><p class="fine-print">Funciona en esta demo.</p></section><section class="panel"><h2 class="title-sm">Agente</h2><p class="price">$39/mes</p><ul><li>Hasta 15 casas</li><li>Conteo anónimo de favoritos</li><li>Página pública del agente</li></ul><p class="fine-print">Planeado. Precio de ejemplo, sin validar.</p></section><section class="panel"><h2 class="title-sm">Inmobiliaria</h2><p class="price">$149/mes</p><ul><li>Casas ilimitadas</li><li>Roles de equipo</li><li>Reporte por barrio</li></ul><p class="fine-print">Planeado. Precio de ejemplo, sin validar.</p></section></div><section class="section-flush"><h2 class="title">Vista previa de un anuncio</h2><p class="muted">Lo que escribas se queda en esta pantalla y no se guarda.</p><div class="settings-grid"><form id="builder" class="panel" autocomplete="off"><div class="field"><label for="f-title">Título</label><input id="f-title" name="title" type="text" maxlength="60"></div><div class="field"><label for="f-area">Ubicación (sin dirección exacta)</label><input id="f-area" name="area" type="text" maxlength="60"></div><div class="field"><label for="f-price">Precio</label><input id="f-price" name="price" type="number" min="0" max="20000000"></div></form><div class="panel" aria-live="polite"><p id="pv-price" class="price price-lg"></p><h3 id="pv-title" class="home-card-title"></h3><p id="pv-area" class="muted"></p></div></div></section><section class="section-flush"><h2 class="title">Escenario de ingresos</h2><form id="scenario" class="compare-form"><div class="field"><label for="f-agents">Agentes que pagan $39</label><input id="f-agents" name="agents" type="number" min="0" max="10000" value="25"></div><div class="field"><label for="f-brokerages">Inmobiliarias que pagan $149</label><input id="f-brokerages" name="brokerages" type="number" min="0" max="1000" value="3"></div></form><p id="rev-month" class="price price-lg" role="status"></p><p id="rev-year" class="muted"></p><p class="fine-print">Multiplicación simple para explorar la idea. No es un pronóstico y no hay clientes.</p></section><section class="section-flush prose"><h2 class="title">Pasos antes de cobrar</h2><ol><li>Entrevistar agentes locales sobre cómo miden el interés.</li><li>Confirmar qué datos de anuncios se pueden usar legalmente.</li><li>Revisar obligaciones de privacidad y protección al consumidor.</li><li>Después, agregar cuentas de agente y cobro alojado.</li></ol></section>
   </main>
   <footer class="site-footer"><div class="shell">
-    <p>Portfolio project and business concept. No property is for sale or rent and no plan is on sale.</p>
-    <p>Your shortlist is a list of home ids kept only in this browser. "Clear shortlist" on the Compare page deletes it.</p>
-    <p>Privacy and terms (draft, not legally reviewed): this demo collects nothing itself. GitHub, which hosts it, may log visitor IP addresses. Content is provided as an example only.</p>
+    <p>Demo con casas ficticias. Sin cuentas, sin pagos, ningún dato se envía a ningún servidor.</p>
+    <p class="footer-small">Proyecto de portafolio: ninguna propiedad está en venta o renta. Tus favoritos son solo identificadores de casas guardados en este navegador. GitHub, que aloja el sitio, puede registrar direcciones IP.</p>
   </div></footer>
 </body>
 </html>
