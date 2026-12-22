@@ -12,14 +12,6 @@
   function squareMetres(sqft) { return Math.round(sqft * SQFT_TO_M2); }
   function pricePerM2(h) { return Math.round(h.price / squareMetres(h.sqft)); }
 
-  // Same formula as app/mortgage.py: semi-annual compounding.
-  function monthlyPayment(price, downPercent, years, rate) {
-    var principal = price - Math.round(price * downPercent / 100);
-    var months = years * 12;
-    var r = Math.pow(1 + rate / 200, 1 / 6) - 1;
-    return Math.round(r === 0 ? principal / months : principal * r / (1 - Math.pow(1 + r, -months)));
-  }
-
   function fold(text) {
     return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   }
@@ -66,7 +58,7 @@
   }
 
   var api = { MAX_COMPARE: MAX_COMPARE, number: number, squareMetres: squareMetres, pricePerM2: pricePerM2,
-    monthlyPayment: monthlyPayment, filterHomes: filterHomes, priceSteps: priceSteps,
+    filterHomes: filterHomes, priceSteps: priceSteps,
     knownIds: knownIds, revenue: revenue };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GlozLogic = api;

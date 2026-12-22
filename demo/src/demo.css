@@ -9,13 +9,13 @@ html { scroll-behavior: smooth; }
 .live:empty { display: none; }
 .live { padding: 0.6rem 1rem; background: var(--mist); border-radius: var(--radius-control); }
 
-.hero-simple { display: grid; justify-items: center; gap: 1.25rem; text-align: center; padding-block: clamp(2rem, 7vw, 5rem); }
+.hero-simple { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding-block: clamp(0rem, 4vw, 3rem) 1.25rem; }
 .hero-simple .display { max-width: 16ch; margin: 0; }
 .btn-big { min-height: 3.4rem; padding-inline: 2rem; font-size: 1.1rem; }
 
 .finder { display: grid; gap: 1rem; }
 .anchor { scroll-margin-top: 6rem; }
-.search-bar { display: grid; grid-template-columns: 2fr 1.3fr 1.1fr 1fr auto; gap: 0.75rem; align-items: end; padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-panel); }
+.search-bar { display: grid; grid-template-columns: 2fr 1.1fr 1fr auto; gap: 0.75rem; align-items: end; padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-panel); }
 #open-filters, .sheet-head, #apply-filters { display: none; }
 .sheet { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; }
 .chips, .sliders { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -84,7 +84,7 @@ html { scroll-behavior: smooth; }
   .search-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-bar .field:first-child, .search-bar .btn { grid-column: 1 / -1; }
   .explore { grid-template-columns: minmax(0, 1fr); }
-  .map-box { position: static; order: -1; }
+  .map-box { position: static; }
 }
 @media (max-width: 760px) {
   #open-filters { display: inline-flex; }
@@ -105,4 +105,26 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sheet { transition: none; }
+}
+
+.modes + div { margin-top: 1.25rem; }
+.active-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.active-filters:empty { display: none; }
+.active-chip { min-height: 2.5rem; padding: 0 0.85rem; border: 1px solid var(--cobalt); border-radius: 999px; background: var(--mist); color: var(--blueprint); font-weight: 600; cursor: pointer; }
+#comparar, #como, #estafas, #idea, #view-owner { scroll-margin-top: 6rem; }
+@media (max-width: 560px) {
+  .compare { min-width: 0; font-size: 0.85rem; }
+  .compare th, .compare td { padding: 0.55rem 0.5rem; }
+  .demo-nav { gap: 0 0.55rem; font-size: 0.8rem; }
+  .demo-main { padding-top: 0.5rem; }
+  .hero-simple { gap: 0.25rem; padding-bottom: 0.6rem; }
+  .hero-simple .display { font-size: 2rem; }
+  .hero-simple .lede { font-size: 0.9rem; line-height: 1.4; }
+  .modes .mode { min-height: 2.9rem; padding: 0.25rem 0.5rem; font-size: 0.95rem; line-height: 1.2; }
+  .modes + div { margin-top: 0.6rem; }
+  .search-bar { gap: 0.4rem; padding: 0.6rem; }
+  .search-bar .field { gap: 0.15rem; font-size: 0.85rem; }
+  .search-bar input, .search-bar select, .search-bar .btn, #open-filters { min-height: 2.6rem; padding-block: 0.3rem; }
+  #open-filters { margin-top: 0.5rem; }
+  .results-head { margin-block: 0.6rem 0.5rem; }
 }

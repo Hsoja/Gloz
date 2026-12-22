@@ -8,10 +8,6 @@ const homes = [
 ];
 const ids = (f) => L.filterHomes(homes, f).map((h) => h.id);
 
-test("payment matches the Python implementation", () => {
-  assert.equal(L.monthlyPayment(125000, 20, 25, 5), 582);
-  assert.equal(L.monthlyPayment(300000, 20, 20, 0), 1000);
-});
 test("bad numbers fall back", () => {
   for (const bad of ["", null, "abc", "NaN", "Infinity", "-1", "99"]) assert.equal(L.number(bad, 0, 20, 5), 5);
 });

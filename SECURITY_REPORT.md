@@ -1,5 +1,21 @@
 # Security report
 
+## 2026-12-22 · `feat/fase-3-pulido` (rentals only, phase 3)
+
+**Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Built on phase 2; scope: `demo/` and its tests. The Flask app is unchanged. Not pushed, merged or published.
+
+| Check | Result |
+| --- | --- |
+| `pytest` (adds rentals-only wording and page-order test), `node --test` (11; the mortgage test went with the calculator) | ✅ Pass |
+| Chromium end to end at 390x664, 390x844, 768x1024, 1280x900 (338 checks: modes, search, filters, chips, counter, detail, compare, links, XSS payload, console, external requests) | ✅ Pass |
+| axe-core, all pages, owner view and filter sheet | ✅ No violations |
+| `semgrep`, `bandit`, `pip-audit`, `gitleaks` (history and `dist/`), `scan_exposed_files.sh`, banned-API search in `dist/` | ✅ Pass |
+| OWASP ZAP, Firefox, Safari, physical devices, screen reader | ⚪ Not verified |
+
+No new dependencies, network calls, storage keys or third-party assets. CSP unchanged. Filter chips are painted with `textContent`. Diff reviewed by the author only.
+
+27 points (MODE A): Yes 11 · No 1 (14: response headers on GitHub Pages) · N/A 15. Residual risks D1 and D2 below still apply.
+
 ## 2026-12-22 · `feat/fase-2-rentas` (rental demo, phase 2)
 
 **Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Scope: `demo/`, its tests and one CI line that runs the new test. Not pushed, merged or published.

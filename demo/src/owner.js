@@ -87,7 +87,7 @@
       ["Mantenimiento", money(e.maintenance), percent(R.MAINTENANCE) + " del ingreso bruto."],
       ["Vacancia", money(e.vacancy), percent(R.VACANCY) + " del ingreso bruto: tiempo sin inquilino."],
       ["Reparaciones", money(e.repairs), "$" + R.REPAIRS_M2 + " por m² al año × " + sqm + " m²."],
-      ["Ingreso neto estimado", money(e.net), "Bruto − mantenimiento − vacancia − reparaciones. No resta impuestos, seguro ni hipoteca."]
+      ["Ingreso neto estimado", money(e.net), "Bruto − mantenimiento − vacancia − reparaciones. No resta impuestos, seguro ni costos de financiamiento."]
     ];
     var list = $("estimate");
     list.replaceChildren();

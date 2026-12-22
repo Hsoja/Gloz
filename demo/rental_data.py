@@ -16,7 +16,7 @@ RENTALS = {
         "2027-02-01", 12, 3_150, 210, 70, 0,
         ["Lavadora y secadora", "Patio privado", "Un lugar de estacionamiento"],
         ["Luz, agua y calefacción", "Internet", "Muebles"],
-        ("Se consideran, máximo 2", "No dentro de la casa", "Permitidas; de noche máximo 3 días seguidos", "Silencio de 11 pm a 7 am"),
+        ("Se consideran, máximo 2", "No dentro del depa", "Permitidas; de noche máximo 3 días seguidos", "Silencio de 11 pm a 7 am"),
         (("Parada de tren ligero Arce", "250 m"), ("Súper La Canasta", "400 m"), ("Parque del Molino", "600 m"))),
     "coral-terrace": _rental(
         "2027-01-15", 12, 2_480, 140, 65, 0,
@@ -37,6 +37,40 @@ RENTALS = {
         ("Permitidas", "Solo en el patio exterior", "Permitidas", "Silencio de 11 pm a 7 am en el patio"),
         (("Estación Bodegas", "500 m"), ("Mercado del Barrio", "200 m"), ("Parque Ladrillo", "350 m"))),
 }
+
+_QUIET = "Silencio de 10 pm a 7 am"
+RENTALS.update({
+    "pavilion-house": _rental(
+        "2027-02-15", 12, 6_900, 320, 75, 0,
+        ["Alberca climatizada", "Dos lugares de estacionamiento", "Estudio para trabajar"],
+        ["Luz, agua y calefacción", "Internet", "Muebles"],
+        ("Permitidas, máximo 2", "No dentro del depa", "Permitidas", _QUIET),
+        (("Parada de autobús Laguna", "300 m"), ("Súper Ribera", "700 m"), ("Parque del Lago Norte", "250 m"))),
+    "valley-view-suite": _rental(
+        "2027-01-20", 12, 2_650, 160, 70, 0,
+        ["Terraza privada", "Estacionamiento subterráneo", "Gimnasio", "Bodega"],
+        ["Luz y agua", "Internet", "Muebles"],
+        ("No se permiten", "Prohibido en todo el inmueble", "Permitidas con aviso previo", _QUIET),
+        (("Parada de autobús Valle", "200 m"), ("Súper del Río", "500 m"), ("Sendero del Valle", "150 m"))),
+    "heritage-manor": _rental(
+        "2027-04-01", 12, 7_800, 380, 80, 0,
+        ["Biblioteca", "Cava", "Jardín", "Estacionamiento"],
+        ["Luz, agua y calefacción", "Internet", "Muebles"],
+        ("Permitidas", "Prohibido en interiores", "Permitidas", _QUIET),
+        (("Parada de autobús Molino", "350 m"), ("Mercado Piedra", "450 m"), ("Parque del Molino Viejo", "200 m"))),
+    "gallery-loft": _rental(
+        "2027-02-01", 12, 3_600, 180, 65, 0,
+        ["Conserje", "Un lugar de estacionamiento"],
+        ["Luz y agua", "Internet", "Muebles"],
+        ("No se permiten", "Prohibido en todo el inmueble", "Permitidas", "Silencio de 11 pm a 7 am"),
+        (("Tranvía Galería", "100 m"), ("Súper Oeste", "300 m"), ("Plaza de los Talleres", "400 m"))),
+    "skyline-tower": _rental(
+        "2027-01-10", 12, 3_100, 150, 65, 0,
+        ["Alberca", "Salón para residentes", "Seguridad 24 horas", "Estacionamiento"],
+        ["Luz y agua", "Internet", "Muebles"],
+        ("No se permiten", "Prohibido, también en balcones", "Registro en recepción de ejemplo", _QUIET),
+        (("Estación Centro", "100 m"), ("Mercado Torre", "250 m"), ("Jardín Financiero", "300 m"))),
+})
 
 # Sample owner panel: interest is visits to the listing per week.
 OWNER_UNITS = [

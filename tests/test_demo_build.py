@@ -38,11 +38,22 @@ def test_every_listing_has_fictional_demo_fields():
 def test_rental_data_is_complete_and_the_simulator_stores_nothing(tmp_path):
     module = runpy.run_path(str(BUILD))
     for home in module["demo_homes"]():
-        assert (home["rental"] is not None) == (home["deal"] == "rent")
-        if home["rental"]:
-            assert home["rental"]["deposit"] == home["price"]
+        assert home["deal"] == "rent" and home["rental"]["deposit"] == home["price"] < 20_000
+        assert home["oldPrice"] is None or home["oldPrice"] > home["price"]
     module["build"](tmp_path)
     owner = (tmp_path / "js" / "owner.js").read_text()
     assert "localStorage" not in owner and "sessionStorage" not in owner
     html = (tmp_path / "index.html").read_text()
     assert 'type="file"' not in html and 'type="tel"' not in html and 'type="text"' not in html
+
+
+def test_the_demo_is_rentals_only_and_keeps_the_page_order(tmp_path):
+    runpy.run_path(str(BUILD))["build"](tmp_path)
+    text = "".join(p.read_text() for p in tmp_path.rglob("*") if p.suffix in {".html", ".js"})
+    for word in (r"\bcasas?\b", r"\bcompr(a|ar|as)\b", r"\bventa\b", r"hipoteca", r"enganche"):
+        assert not re.search(word, text, re.IGNORECASE), word
+    html = (tmp_path / "index.html").read_text()
+    order = ['class="display"', 'class="modes"', 'class="search-bar"', 'id="sheet"', 'id="results"',
+             'id="comparar"', 'id="como"', 'id="estafas"', 'id="idea"', "<footer"]
+    positions = [html.index(mark) for mark in order]
+    assert positions == sorted(positions)
