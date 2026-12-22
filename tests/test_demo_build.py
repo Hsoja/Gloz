@@ -13,9 +13,23 @@ def test_demo_build_is_static_and_safe(tmp_path):
         html = (tmp_path / name).read_text()
         assert "default-src 'none'" in html and "unsafe-inline" not in html
         assert 'type="password"' not in html and 'type="email"' not in html and "action=" not in html.replace("form-action", "")
+        assert "Demo con casas ficticias." in html and "connect-src 'none'" in html
+        for link in re.findall(r'<a [^>]*href="https?://[^>]*>', html):
+            assert 'rel="noopener noreferrer"' in link
+        ids = re.findall(r' id="([^"]+)"', html)
+        assert len(ids) == len(set(ids))
         assert " style=" not in html and not re.search(r"\son\w+=", html)
-    scripts = "".join((tmp_path / "js" / n).read_text() for n in ("app.js", "logic.js", "data.js"))
+    scripts = "".join((tmp_path / "js" / n).read_text() for n in ("app.js", "logic.js", "data.js", "guard.js"))
     for banned in ("innerHTML", "eval(", "new Function", "fetch(", "XMLHttpRequest", "sendBeacon", "document.write"):
         assert banned not in scripts
     published = {p.suffix for p in tmp_path.rglob("*") if p.is_file()}
     assert published <= {".html", ".css", ".js", ".jpg", ".svg", ".woff2", ".txt", ""}
+
+
+def test_every_listing_has_fictional_demo_fields():
+    module = runpy.run_path(str(BUILD))
+    homes = module["demo_homes"]()
+    assert {h["id"] for h in homes} == set(module["EXTRAS"])
+    for home in homes:
+        assert home["days"] > 0 and 0 < home["x"] < 600 and 0 < home["y"] < 360
+        assert home["oldPrice"] is None or home["oldPrice"] > home["price"]

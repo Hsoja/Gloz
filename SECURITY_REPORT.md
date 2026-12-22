@@ -1,5 +1,48 @@
 # Security report
 
+## 2026-12-22 · `feat/demo-ux-es` (static demo: Spanish UI, filters, map, compare)
+
+**Verdict: 🟡 Approved with risks.** No high findings. Scope: `demo/` and its test; the Flask app is unchanged. MODE A (static, no backend). Not merged and not published.
+
+| Check | Result |
+| --- | --- |
+| `pytest` (78 tests, includes safety checks of the built demo) | ✅ Pass |
+| `node --test demo/tests/logic.test.js` (8 tests) | ✅ Pass |
+| Chromium end to end, 1280 and 390 px (57 checks: XSS payloads, hostile URL, storage, compare limit, keyboard, anti-frame, console, external requests) | ✅ Pass |
+| axe-core (WCAG 2.1 A/AA), every page, both widths | ✅ No violations on pages |
+| `semgrep` (p/python, p/javascript, p/secrets, p/flask) | ✅ 0 findings |
+| `bandit --severity-level medium`, `pip-audit`, `scan_exposed_files.sh` | ✅ Pass |
+| `gitleaks` (full history and working tree) | ✅ No leaks |
+| Live site: `/.env`, `/.env.backup`, `/db.sql`, `/.git/config` (current version) | ✅ 404 |
+| OWASP ZAP, Firefox, Safari, physical phone, screen reader | ⚪ Not verified |
+
+Diff review (by the author, no independent reviewer): no new routes, dependencies, network calls, third-party scripts, CI or `.gitignore` changes. `localStorage` holds favourite ids only; the compare selection is ids in `sessionStorage`.
+
+### 27-point checklist
+
+| # | Result | Evidence |
+| --- | --- | --- |
+| 02, 11 | Yes | No keys or environment variables in the demo; manual search and gitleaks |
+| 04 | Yes | End to end: no external requests; live site sends HSTS |
+| 06 | Yes | `logic.test.js`; invalid rate and hostile URL checks |
+| 07 | Yes | XSS payloads shown as text; no `innerHTML` (`test_demo_build.py`) |
+| 14 | **No** | CSP by `<meta>` only; Pages sends HSTS but no `X-Frame-Options`/`nosniff` seen (residual risk) |
+| 21, 22 | Yes | `pip-audit`; no new dependencies |
+| 23 | Yes | Four paths return 404 |
+| 24 | Yes | gitleaks over all history |
+| 25 | N/A | No compromised key |
+| 26, 27 | Yes | This section |
+| 01, 03, 05, 08, 09, 10, 12, 13, 15-20 | N/A (MODE A) | No server |
+
+Count: Yes 11 · No 1 · Not verified 0 · N/A 15.
+
+| ID | Severity | Residual risk |
+| --- | --- | --- |
+| D1 | Low | No `frame-ancestors` on GitHub Pages; `js/guard.js` hides the page inside frames |
+| D2 | Low | `localStorage` is shared by all `hsoja.github.io` sites; it only holds sample home ids |
+
+## Previous reports
+
 ## 2026-12-03 · `feat/static-demo` (public static demo)
 
 **Verdict: 🟡 Approved with risks.** No high findings. No new server code or routes.
@@ -18,7 +61,6 @@
 | D1 | Low | GitHub Pages cannot send headers, so there is no `frame-ancestors` protection; the demo has no accounts or sensitive actions |
 | D2 | Low | `localStorage` is shared by all `hsoja.github.io` sites; it only holds sample home ids |
 
-## Previous reports
 
 ## 2026-12-03 · `feat/business-concept`
 
