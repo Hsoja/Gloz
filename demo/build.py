@@ -69,7 +69,7 @@ def page(name: str, title: str, body: str) -> str:
   </main>
   <footer class="site-footer"><div class="shell">
     <p>{NOTICE}</p>
-    <p class="footer-small">Proyecto de portafolio: ningún depa está disponible en la vida real. Tus favoritos son solo identificadores ficticios guardados en este navegador. GitHub, que aloja el sitio, puede registrar direcciones IP.</p>
+    <p class="footer-small">Proyecto de portafolio: ningún depa está disponible en la vida real. Tus favoritos son solo identificadores ficticios guardados en este navegador. El proveedor que aloja el sitio puede registrar direcciones IP.</p>
   </div></footer>
 </body>
 </html>

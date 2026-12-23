@@ -31,6 +31,10 @@ Pre-release checks: local `/.env`, `/.env.backup`, `/db.sql`, `/.git/config` →
 
 Residual risks D1 and D2 below still apply.
 
+### Header mitigation on Cloudflare Pages (same day)
+
+`demo/build.py` now writes a `_headers` file and the Cloudflare Pages project `hsoja-gloz` builds the demo from GitHub. Preview `feat-fase-3-pulido.hsoja-gloz.pages.dev`: Mozilla HTTP Observatory **A+ (135/100, 12/12)**, so point 14 passes **on the Cloudflare address**. `hsoja.github.io/Gloz/` still cannot send these headers. This scan checks headers only and does not replace OWASP ZAP, which stays not verified. A merge into `main` deploys to `hsoja-gloz.pages.dev` automatically.
+
 ## 2026-12-22 · `feat/fase-2-rentas` (rental demo, phase 2)
 
 **Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Scope: `demo/`, its tests and one CI line that runs the new test. In PR #15 (CI green), not merged or published.
