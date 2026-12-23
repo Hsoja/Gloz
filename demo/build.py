@@ -237,6 +237,19 @@ def idea_section() -> str:
             f'<p class="fine-print">{NOTICE} Tus favoritos son identificadores ficticios guardados solo en tu navegador.</p></section>')
 
 
+# Response headers for hosts that read a _headers file (Cloudflare Pages). GitHub Pages ignores it.
+HEADERS = "\n".join((
+    "/*",
+    f"  Content-Security-Policy: {CSP}; frame-ancestors 'none'",
+    "  X-Frame-Options: DENY",
+    "  X-Content-Type-Options: nosniff",
+    "  Referrer-Policy: no-referrer",
+    "  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+    "  Cross-Origin-Opener-Policy: same-origin",
+    "  Strict-Transport-Security: max-age=31536000",
+)) + "\n"
+
+
 def compare_section(heading: str) -> str:
     return (
         f'<section id="comparar" class="section-flush" aria-labelledby="compare-title"><{heading} id="compare-title" class="title">Comparar depas</{heading}>'
@@ -351,6 +364,7 @@ def build(out: Path) -> None:
     (out / "js" / "data.js").write_text(f"window.GLOZ_HOMES = {data};\nwindow.GLOZ_KINDS = {kinds};\nwindow.GLOZ_ZONES = {zones};\nwindow.GLOZ_OWNER = {owner};\n", encoding="utf-8")
     for name, html in pages().items():
         (out / name).write_text(html, encoding="utf-8")
+    (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / ".nojekyll").touch()
 
 

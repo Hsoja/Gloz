@@ -57,3 +57,11 @@ def test_the_demo_is_rentals_only_and_keeps_the_page_order(tmp_path):
              'id="comparar"', 'id="como"', 'id="estafas"', 'id="idea"', "<footer"]
     positions = [html.index(mark) for mark in order]
     assert positions == sorted(positions)
+
+
+def test_security_headers_are_published_for_cloudflare(tmp_path):
+    runpy.run_path(str(BUILD))["build"](tmp_path)
+    headers = (tmp_path / "_headers").read_text()
+    for line in ("X-Frame-Options: DENY", "X-Content-Type-Options: nosniff", "frame-ancestors 'none'", "Strict-Transport-Security"):
+        assert line in headers
+    assert "unsafe" not in headers
