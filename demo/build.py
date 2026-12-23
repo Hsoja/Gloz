@@ -250,6 +250,23 @@ HEADERS = "\n".join((
 )) + "\n"
 
 
+# Without a 404.html, Cloudflare Pages answers any unknown path with the home page and status 200.
+NOT_FOUND = f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="{CSP}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada | Gloz demo</title>
+</head>
+<body>
+  <h1>Página no encontrada</h1>
+  <p><a href="/">Ir al inicio de la demo</a></p>
+</body>
+</html>
+"""
+
+
 def compare_section(heading: str) -> str:
     return (
         f'<section id="comparar" class="section-flush" aria-labelledby="compare-title"><{heading} id="compare-title" class="title">Comparar depas</{heading}>'
@@ -364,6 +381,7 @@ def build(out: Path) -> None:
     (out / "js" / "data.js").write_text(f"window.GLOZ_HOMES = {data};\nwindow.GLOZ_KINDS = {kinds};\nwindow.GLOZ_ZONES = {zones};\nwindow.GLOZ_OWNER = {owner};\n", encoding="utf-8")
     for name, html in pages().items():
         (out / name).write_text(html, encoding="utf-8")
+    (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / ".nojekyll").touch()
 

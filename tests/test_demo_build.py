@@ -65,3 +65,4 @@ def test_security_headers_are_published_for_cloudflare(tmp_path):
     for line in ("X-Frame-Options: DENY", "X-Content-Type-Options: nosniff", "frame-ancestors 'none'", "Strict-Transport-Security"):
         assert line in headers
     assert "unsafe" not in headers
+    assert "Página no encontrada" in (tmp_path / "404.html").read_text()
