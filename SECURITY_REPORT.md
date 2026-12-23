@@ -2,7 +2,7 @@
 
 ## 2026-12-22 · `feat/fase-3-pulido` (rentals only, phase 3)
 
-**Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Built on phase 2; scope: `demo/` and its tests. The Flask app is unchanged. Not pushed, merged or published.
+**Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Built on phase 2; scope: `demo/` and its tests. The Flask app is unchanged. Pre-release re-audit done on 2026-12-22.
 
 | Check | Result |
 | --- | --- |
@@ -10,11 +10,26 @@
 | Chromium end to end at 390x664, 390x844, 768x1024, 1280x900 (338 checks: modes, search, filters, chips, counter, detail, compare, links, XSS payload, console, external requests) | ✅ Pass |
 | axe-core, all pages, owner view and filter sheet | ✅ No violations |
 | `semgrep`, `bandit`, `pip-audit`, `gitleaks` (history and `dist/`), `scan_exposed_files.sh`, banned-API search in `dist/` | ✅ Pass |
-| OWASP ZAP, Firefox, Safari, physical devices, screen reader | ⚪ Not verified |
+| OWASP ZAP (tool could not be obtained: blocked by the session's permission check), Firefox, Safari, physical devices, screen reader | ⚪ Not verified |
 
 No new dependencies, network calls, storage keys or third-party assets. CSP unchanged. Filter chips are painted with `textContent`. Diff reviewed by the author only.
 
-27 points (MODE A): Yes 11 · No 1 (14: response headers on GitHub Pages) · N/A 15. Residual risks D1 and D2 below still apply.
+Pre-release checks: local `/.env`, `/.env.backup`, `/db.sql`, `/.git/config` → 404; hostile URL values are ignored or shown as text; storage holds only listing ids, no cookies; the framed page hides itself.
+
+27 points (MODE A): Yes 11 · No 1 · Not verified 0 · N/A 15.
+
+| Points | Result | Evidence |
+| --- | --- | --- |
+| 02, 11, 24 secrets and history | Yes | `gitleaks` on history and `dist/` |
+| 04 HTTPS | Yes | only external link is `https://` |
+| 06, 07 validation, XSS | Yes | hostile URL and search values in Chromium |
+| 14 headers | **No** (medium) | CSP by `<meta>`; GitHub Pages cannot set `X-Frame-Options`; anti-frame script used |
+| 21, 22 packages | Yes | `pip-audit`; no dependency added |
+| 23 exposed files | Yes | 404 locally, `scan_exposed_files.sh` |
+| 26, 27 review and report | Yes | diff reviewed by the author only; this file |
+| 01, 03, 05, 08-10, 12, 13, 15-20, 25 | N/A | no server; no leaked key |
+
+Residual risks D1 and D2 below still apply.
 
 ## 2026-12-22 · `feat/fase-2-rentas` (rental demo, phase 2)
 
