@@ -1,7 +1,7 @@
 // Renders the static demo. All text goes through textContent; nothing leaves the browser.
 (function () {
   "use strict";
-  var L = window.GlozLogic, HOMES = window.GLOZ_HOMES, KINDS = window.GLOZ_KINDS;
+  var R = window.GlozRental, L = window.GlozLogic, HOMES = window.GLOZ_HOMES, KINDS = window.GLOZ_KINDS;
   var FAV_KEY = "gloz-demo-shortlist"; // localStorage: fictional home ids only
   var CMP_KEY = "gloz-demo-compare";   // sessionStorage: ids only, gone when the tab closes
   var params = new URLSearchParams(location.search);
@@ -22,8 +22,8 @@
     return node;
   }
   function money(n) { return "$" + n.toLocaleString("en-CA"); }
-  function price(h) { return money(h.price) + (h.deal === "rent" ? "/mes" : ""); }
-  function perM2(h) { return money(L.pricePerM2(h)) + "/m²" + (h.deal === "rent" ? " al mes" : ""); }
+  function price(h) { return money(h.price) + " / mes"; }
+  function perM2(h) { return money(L.pricePerM2(h)) + "/m² al mes"; }
   function beds(h) { return h.beds ? h.beds + (h.beds === 1 ? " recámara" : " recámaras") : "Estudio"; }
   function baths(h) { return h.baths + (h.baths === 1 ? " baño" : " baños"); }
   function m2(h) { return L.squareMetres(h.sqft) + " m²"; }
@@ -85,7 +85,7 @@
     button.addEventListener("click", function () {
       var ids = compared();
       if (ids.indexOf(h.id) === -1 && ids.length >= L.MAX_COMPARE) {
-        say("Solo puedes comparar " + L.MAX_COMPARE + " casas. Quita una para agregar otra.");
+        say("Solo puedes comparar " + L.MAX_COMPARE + " depas. Quita uno para agregar otro.");
         return;
       }
       setCompared(toggle(ids, h.id));
@@ -104,7 +104,7 @@
     return img;
   }
   function badge(h) {
-    if (h.oldPrice) return el("span", "badge badge-drop", "Bajó de precio");
+    if (h.oldPrice) return el("span", "badge badge-drop", "Bajó la renta");
     if (h.days <= 7) return el("span", "badge badge-new", "Nuevo");
     return null;
   }
@@ -112,7 +112,7 @@
   function card(h, index, onCompare) {
     var article = el("article", "home-card"); article.id = "card-" + h.id; article.tabIndex = -1;
     var media = el("div", "home-card-media");
-    media.append(photo(h, index < 2), el("span", "deal-tag deal-" + h.deal, h.deal === "sale" ? "En venta" : "En renta"));
+    media.append(photo(h, index < 2), el("span", "deal-tag deal-" + h.deal, "En renta"));
     var tag = badge(h);
     if (tag) media.append(tag);
     media.append(heartButton(h));
@@ -159,7 +159,7 @@
   function browse() {
     var form = $("filters"), fields = form.elements;
     var minSlider = $("minSlider"), maxSlider = $("maxSlider"), sheet = $("sheet"), opener = $("open-filters");
-    var steps = [];
+    var steps = [], refreshCompare = null;
 
     function values() {
       var data = Object.fromEntries(new FormData(form));
@@ -181,26 +181,63 @@
       maxSlider.value = i;
     }
     function resetSliders() {
-      steps = L.priceSteps(HOMES, fields.deal.value);
+      steps = L.priceSteps(HOMES, "");
       minSlider.max = maxSlider.max = steps.length - 1;
       minSlider.value = 0;
       sliderFromInput();
     }
     function tray() {
       var n = compared().length;
+      if (refreshCompare) refreshCompare();
       $("tray").hidden = !n;
       $("tray-text").textContent = n + " de " + L.MAX_COMPARE + " en el comparador";
     }
     function draw() {
       var found = L.filterHomes(HOMES, values());
-      var text = found.length + (found.length === 1 ? " casa" : " casas");
-      $("count").textContent = text;
+      var text = found.length + (found.length === 1 ? " depa" : " depas");
+      $("count").textContent = text + (fields.city.value ? " en " + fields.city.value : "");
       $("apply-filters").textContent = "Ver " + text;
       $("results").replaceChildren.apply($("results"), found.map(function (h, i) { return card(h, i, tray); }));
       $("empty").hidden = !!found.length;
       drawMap(found);
       labels();
+      activeFilters();
       tray();
+    }
+    // One removable chip per active filter; the sort order is not a filter.
+    function activeFilters() {
+      var box = $("active-filters"), list = [];
+      function add(label, remove) { list.push([label, remove]); }
+      // A radio group ignores value = "", so its "any" option is checked directly.
+      function blank(name) {
+        return function () {
+          var field = fields[name];
+          if (field instanceof RadioNodeList) field[0].checked = true; else field.value = "";
+        };
+      }
+      if (fields.q.value.trim()) add("“" + fields.q.value.trim() + "”", blank("q"));
+      if (fields.city.value) add(fields.city.value, blank("city"));
+      if (Number(minSlider.value) > 0) add("Desde " + money(steps[Number(minSlider.value)]), function () { minSlider.value = 0; });
+      if (L.number(fields.maxPrice.value, 1, 20000000, null) !== null)
+        add("Hasta " + money(Number(fields.maxPrice.value)), function () { fields.maxPrice.value = ""; sliderFromInput(); });
+      if (fields.beds.value) add(fields.beds.value + "+ recámaras", blank("beds"));
+      if (fields.baths.value) add(fields.baths.value + "+ baños", blank("baths"));
+      if (fields.kind.value) add(KINDS[fields.kind.value], blank("kind"));
+      [["furnished", "Amueblado"], ["pets", "Mascotas"], ["parking", "Estacionamiento"]].forEach(function (c) {
+        if (fields[c[0]].checked) add(c[1], function () { fields[c[0]].checked = false; });
+      });
+      box.replaceChildren.apply(box, list.map(function (item, i) {
+        var button = el("button", "active-chip", item[0] + " ×");
+        button.type = "button";
+        button.setAttribute("aria-label", item[0] + " ×, quitar filtro");
+        button.addEventListener("click", function () {
+          item[1]();
+          draw();
+          var next = box.children[Math.min(i, box.children.length - 1)];
+          (next || $("f-q")).focus();
+        });
+        return button;
+      }));
     }
     function clear() {
       form.reset();
@@ -214,13 +251,12 @@
       (open ? $("close-filters") : opener).focus();
     }
 
-    ["q", "deal", "city"].forEach(function (n) { if (params.get(n)) fields[n].value = params.get(n).slice(0, 60); });
+    ["q", "city"].forEach(function (n) { if (params.get(n)) fields[n].value = params.get(n).slice(0, 60); });
     var asked = L.number(params.get("maxPrice"), 1, 20000000, null);
     if (asked !== null) fields.maxPrice.value = asked;
     resetSliders();
     form.addEventListener("input", function (e) {
-      if (e.target === fields.deal) { fields.maxPrice.value = ""; resetSliders(); }
-      else if (e.target === fields.maxPrice) sliderFromInput();
+      if (e.target === fields.maxPrice) sliderFromInput();
       else if (e.target === maxSlider) {
         if (Number(maxSlider.value) < Number(minSlider.value)) minSlider.value = maxSlider.value;
         fields.maxPrice.value = Number(maxSlider.value) === steps.length - 1 ? "" : steps[maxSlider.value];
@@ -247,10 +283,109 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    refreshCompare = compare(draw);
     window.matchMedia("(min-width: 761px)").addEventListener("change", function (e) {
       if (e.matches && sheet.classList.contains("is-open")) openSheet(false);
     });
     draw();
+  }
+
+  // --- Two modes -------------------------------------------------------------
+  function modes() {
+    var buttons = { search: $("mode-search"), owner: $("mode-owner") };
+    function set(mode) {
+      ["search", "owner"].forEach(function (m) {
+        buttons[m].setAttribute("aria-pressed", String(m === mode));
+        $("view-" + m).hidden = m !== mode;
+      });
+    }
+    function go() {
+      var id = location.hash.slice(1);
+      if (id === "publicar") set("owner");
+      else if (id === "comparar" || id === "explorar" || id === "") set("search");
+      var target = id && $(id === "publicar" ? "view-owner" : id);
+      if (target) target.scrollIntoView();
+    }
+    function plain() { history.replaceState(null, "", location.pathname + location.search); }
+    buttons.search.addEventListener("click", function () { plain(); set("search"); });
+    buttons.owner.addEventListener("click", function () { history.replaceState(null, "", "#publicar"); set("owner"); });
+    // Header links to this same page must not reload it, or the filters would be lost.
+    document.querySelectorAll('.demo-nav a[href^="index.html"]').forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var hash = a.hash || "";
+        history.replaceState(null, "", location.pathname + location.search + hash);
+        if (!hash) { set("search"); window.scrollTo(0, 0); } else go();
+      });
+    });
+    window.addEventListener("hashchange", go);
+    go();
+  }
+
+  // --- Rental detail ----------------------------------------------------------
+  function longDate(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+  }
+  function items(id, list) { list.forEach(function (text) { $(id).append(el("li", "", text)); }); }
+
+  function rental(h) {
+    var r = h.rental, form = $("cost");
+    $("rental").hidden = false;
+    $("terms").textContent = "Disponible (fecha ficticia): " + longDate(r.available) + " · Plazo mínimo: " + r.minMonths +
+      " meses · Depósito: " + money(r.deposit);
+    items("includes", r.includes); items("excludes", r.excludes); items("requirements", r.requirements);
+    items("rules", Object.keys(r.rules).map(function (k) { return k + ": " + r.rules[k]; }));
+    items("nearby", r.nearby.map(function (n) { return n[0] + " · " + n[1]; }));
+    Array.from(form.elements.term.options).forEach(function (o) { o.disabled = Number(o.value) < r.minMonths; });
+
+    function draw() {
+      var c = R.monthlyCost(h, form.elements.term.value);
+      $("breakdown").replaceChildren();
+      [["Renta", c.rent], ["Servicios estimados", c.utilities], ["Estacionamiento", c.parking], ["Internet", c.internet],
+        ["Depósito ÷ " + c.months + " meses", c.deposit]].forEach(function (row) {
+        var line = el("div");
+        line.append(el("dt", "", row[0]), el("dd", "", money(row[1])));
+        $("breakdown").append(line);
+      });
+      $("total").textContent = "Total: " + money(c.total) + " al mes";
+      var share = R.incomeShare(h.price, form.elements.income.value);
+      $("share").textContent = share === null ? "" : "La renta es el " + share + "% del ingreso de ejemplo.";
+    }
+    form.addEventListener("input", draw);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    window.addEventListener("pageshow", function () { form.reset(); draw(); });
+    draw();
+    visit();
+  }
+
+  // Kept in the page only: reloading forgets it, and nothing is requested from anyone.
+  function visit() {
+    var form = $("visit"), open = $("visit-open"), done = $("visit-done");
+    function choices(box, name, values) {
+      values.forEach(function (v, i) {
+        var label = el("label", "chip"), input = el("input");
+        input.type = "radio"; input.name = name; input.value = v; input.defaultChecked = i === 0;
+        label.append(input, el("span", "", v));
+        $(box).append(label);
+      });
+    }
+    choices("days", "day", ["jueves", "viernes", "sábado", "domingo"]);
+    choices("hours", "hour", ["11:00 am", "1:30 pm", "5:00 pm"]);
+    function state(name) {
+      open.hidden = name !== "closed";
+      form.hidden = name !== "choosing";
+      done.hidden = name !== "booked";
+      open.setAttribute("aria-expanded", String(name === "choosing"));
+    }
+    open.addEventListener("click", function () { state("choosing"); form.querySelector("input").focus(); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      state("booked");
+      $("visit-text").textContent = "Visita simulada: " + form.elements.day.value + " " + form.elements.hour.value;
+      $("visit-text").focus();
+    });
+    $("visit-cancel").addEventListener("click", function () { form.reset(); state("closed"); open.focus(); });
   }
 
   // Simple schematic drawn from the room counts; not a real floor plan.
@@ -293,45 +428,31 @@
     $("place").textContent = place(h);
     $("price").textContent = price(h);
     $("per-m2").textContent = perM2(h);
-    $("facts").textContent = [KINDS[h.kind], beds(h), baths(h), m2(h)].join(" · ");
-    $("published").textContent = published(h) + (h.oldPrice ? " · Antes " + money(h.oldPrice) : "");
+    $("facts").textContent = [KINDS[h.kind], beds(h), baths(h), m2(h)].filter(function (v, i, all) { return all.indexOf(v) === i; }).join(" · ");
+    $("published").textContent = published(h) + (h.oldPrice ? " · Antes " + money(h.oldPrice) + " / mes" : "");
     $("summary").textContent = h.summary;
     h.features.concat(h.furnished ? [] : ["Sin amueblar"], h.pets ? ["Se aceptan mascotas"] : ["No se aceptan mascotas"],
       h.parking ? ["Con estacionamiento"] : ["Sin estacionamiento"])
       .forEach(function (f) { $("features").append(el("li", "", f)); });
     $("actions").append(heartButton(h), compareButton(h));
 
-    if (h.deal !== "sale") return;
-    $("payment").hidden = false;
-    var form = $("calc");
-    function draw() {
-      var e = form.elements;
-      var down = L.number(e.down.value, 5, 35, 20), years = L.number(e.years.value, 15, 30, 25);
-      var rate = L.number(e.rate.value, 0, 20, null);
-      if (rate === null) {
-        $("monthly").textContent = "Escribe una tasa entre 0 y 20";
-        $("worked").textContent = "";
-        return;
-      }
-      $("monthly").textContent = money(L.monthlyPayment(h.price, down, years, rate)) + " al mes";
-      $("worked").textContent = "P = " + money(h.price - Math.round(h.price * down / 100)) + " · n = " + years * 12 +
-        " pagos · i = " + rate + "% anual";
-    }
-    form.addEventListener("input", draw);
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
-    draw();
+    rental(h);
   }
 
-  function compare() {
+  // changed: tells the home page to repaint its cards after the comparator is edited.
+  function compare(changed) {
     var form = $("pick"), add = $("add");
     var wanted = params.getAll("home");
     if (wanted.length) setCompared(L.knownIds(HOMES, wanted, L.MAX_COMPARE));
-    else if (read("sessionStorage", CMP_KEY) === null) setCompared(favorites().slice(0, L.MAX_COMPARE));
-    var rows = [["Precio", price], ["Superficie", m2], ["Precio por m²", perM2], ["Recámaras", function (h) { return h.beds || "Estudio"; }],
-      ["Baños", function (h) { return h.baths; }], ["Barrio", place]];
+    else if (page === "compare" && read("sessionStorage", CMP_KEY) === null) setCompared(favorites().slice(0, L.MAX_COMPARE));
+    var rows = [["Costo total al mes (12 meses)", function (h) { return money(R.monthlyCost(h, 12).total); }],
+      ["Depósito", function (h) { return money(h.rental.deposit); }], ["Renta", price], ["Superficie", m2], ["Renta por m²", perM2],
+      ["Mascotas", function (h) { return h.pets ? "Sí" : "No"; }], ["Amueblado", function (h) { return h.furnished ? "Sí" : "No"; }],
+      ["Disponible", function (h) { return longDate(h.rental.available); }],
+      ["Recámaras", function (h) { return h.beds || "Estudio"; }], ["Baños", function (h) { return h.baths; }], ["Barrio", place]];
     function draw() {
       var ids = compared(), chosen = ids.map(home), table = $("table");
-      add.replaceChildren(new Option(ids.length >= L.MAX_COMPARE ? "Comparador lleno" : "Elige una casa", ""));
+      add.replaceChildren(new Option(ids.length >= L.MAX_COMPARE ? "Comparador lleno" : "Elige un depa", ""));
       HOMES.forEach(function (h) { if (ids.indexOf(h.id) === -1) add.add(new Option(h.title + " (" + price(h) + ")", h.id)); });
       add.disabled = ids.length >= L.MAX_COMPARE;
       table.replaceChildren();
@@ -339,6 +460,7 @@
       $("nothing").hidden = !!chosen.length;
       $("clear").disabled = !chosen.length;
       if (!chosen.length) return;
+      var tags = R.compareTags(chosen, function (h) { return L.squareMetres(h.sqft); });
       var head = table.createTHead().insertRow();
       head.append(el("th", "", "Dato"));
       chosen.forEach(function (h) {
@@ -346,8 +468,11 @@
         a.href = link(h);
         remove.type = "button";
         remove.setAttribute("aria-label", "Quitar del comparador: " + h.title);
-        remove.addEventListener("click", function () { setCompared(toggle(compared(), h.id)); draw(); add.focus(); });
-        th.append(a, remove);
+        remove.addEventListener("click", function () { setCompared(toggle(compared(), h.id)); draw(); notify(); add.focus(); });
+        th.append(a);
+        if (tags.cheapest === h.id) th.append(el("span", "win", "Menor costo al mes"));
+        if (tags.roomiest === h.id) th.append(el("span", "win", "Más espacio por tu dinero"));
+        th.append(remove);
         head.append(th);
       });
       var body = table.createTBody();
@@ -356,19 +481,23 @@
         chosen.forEach(function (h) { tr.append(el("td", "", String(row[1](h)))); });
       });
     }
+    function notify() { if (changed) changed(); }
     add.addEventListener("change", function () {
       var ids = compared();
       if (add.value) ids.push(add.value);
       setCompared(L.knownIds(HOMES, ids, L.MAX_COMPARE));
       draw();
+      notify();
     });
     form.addEventListener("submit", function (e) { e.preventDefault(); });
-    $("clear").addEventListener("click", function () { setCompared([]); draw(); });
+    $("clear").addEventListener("click", function () { setCompared([]); draw(); notify(); });
     $("clear-favorites").addEventListener("click", function () {
       write("localStorage", FAV_KEY, []);
       say("Favoritos borrados.");
+      notify();
     });
     draw();
+    return draw;
   }
 
   function agents() {
@@ -391,4 +520,6 @@
   }
 
   ({ browse: browse, detail: detail, compare: compare, agents: agents })[page]();
+  if (page === "browse") modes();
+  if (page === "agents") window.addEventListener("pageshow", function () { $("builder").reset(); $("builder").dispatchEvent(new Event("input")); });
 })();

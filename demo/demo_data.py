@@ -1,6 +1,6 @@
 """Spanish copy and demo-only fields for the static demo. Everything here is fictional."""
 
-KINDS = {"House": "Casa", "Condo": "Condominio", "Townhouse": "Casa en hilera", "Loft": "Loft", "Studio": "Estudio"}
+KINDS = {"House": "Planta completa", "Condo": "Condominio", "Townhouse": "Dúplex", "Loft": "Loft", "Studio": "Estudio"}
 
 
 def _extra(days, x, y, furnished, pets, parking, summary, alt, features, old_price=None):
@@ -12,23 +12,23 @@ def _extra(days, x, y, furnished, pets, parking, summary, alt, features, old_pri
 EXTRAS = {
     "pavilion-house": _extra(
         4, 105, 85, False, True, True,
-        "Casa familiar con muros de vidrio, terraza con alberca y una planta baja abierta que sale directo al jardín.",
-        "Casa blanca de dos pisos con muros de vidrio y terraza con alberca bajo un cielo azul",
-        ["Alberca climatizada", "Cochera doble", "Oficina en casa", "Bomba de calor"]),
+        "Depa amplio con muros de vidrio, terraza con alberca y un espacio abierto que sale directo al jardín.",
+        "Edificio blanco de dos pisos con muros de vidrio y terraza con alberca bajo un cielo azul",
+        ["Alberca climatizada", "Cochera doble", "Estudio para trabajar", "Bomba de calor"]),
     "valley-view-suite": _extra(
         19, 345, 75, False, False, True,
         "Departamento esquinero en el último piso, con sala soleada y terraza privada frente al valle.",
         "Sala con sillones verdes que se abre a una terraza con vista al valle",
-        ["Terraza privada", "Estacionamiento subterráneo", "Gimnasio", "Bodega"], 749_000),
+        ["Terraza privada", "Estacionamiento subterráneo", "Gimnasio", "Bodega"], 2_800),
     "cedar-townhouse": _extra(
         2, 100, 235, False, True, True,
-        "Casa de esquina en hilera con recámaras de madera, patio privado y el tren ligero a pocos pasos.",
+        "Dúplex de esquina con recámaras de madera, patio privado y el tren ligero a pocos pasos.",
         "Recámara con paneles de madera, dos camas blancas y un tapete azul",
-        ["Unidad de esquina", "Patio privado", "Lavandería en casa", "Acepta mascotas"]),
+        ["Unidad de esquina", "Patio privado", "Lavandería en la unidad", "Acepta mascotas"]),
     "heritage-manor": _extra(
         33, 405, 130, False, True, True,
-        "Residencia de piedra de 1890 restaurada, con techo a dos aguas, ventanales, jardín y fuente.",
-        "Residencia histórica de piedra con ventanales y una fuente en el jardín delantero",
+        "Depa en un edificio de piedra de 1890 restaurado, con ventanales, jardín y fuente.",
+        "Edificio histórico de piedra con ventanales y una fuente en el jardín delantero",
         ["Patrimonio histórico", "Biblioteca", "Cava", "Terreno de 2,000 m²"]),
     "coral-terrace": _extra(
         11, 500, 300, True, True, False,
@@ -49,10 +49,14 @@ EXTRAS = {
         8, 530, 230, False, False, True,
         "Departamento en el piso 21 con ventanales de piso a techo, sala abierta y acceso al pasaje subterráneo.",
         "Sala abierta con sillón morado junto a ventanales de piso a techo",
-        ["Piso 21", "Salón para residentes", "Alberca", "Seguridad 24 horas"], 899_000),
+        ["Piso 21", "Salón para residentes", "Alberca", "Seguridad 24 horas"], 3_300),
     "courtyard-flat": _extra(
         6, 185, 270, False, True, False,
         "Departamento tranquilo frente a un patio interior en una antigua bodega de piedra, cerca del mercado.",
         "Edificio antiguo de piedra alrededor de un patio empedrado con mesas",
-        ["Vista al patio", "Techos altos", "Lavandería en casa", "Bodega"]),
+        ["Vista al patio", "Techos altos", "Lavandería en la unidad", "Bodega"]),
 }
+
+# The demo is rentals only: monthly rents and names for listings the Flask app offers for sale.
+RENT = {"pavilion-house": 6_900, "valley-view-suite": 2_650, "heritage-manor": 7_800, "gallery-loft": 3_600, "skyline-tower": 3_100}
+TITLES = {"pavilion-house": "Depa Pavilion", "cedar-townhouse": "Cedar Row Dúplex", "heritage-manor": "Ashgrove Heritage"}

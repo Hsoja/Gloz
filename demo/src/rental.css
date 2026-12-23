@@ -1,0 +1,43 @@
+/* Phase 2: rental views. Same tokens as gloz.css and demo.css. */
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 34rem; margin: 0 auto; padding: 0.4rem; background: var(--mist); border: 1px solid var(--line); border-radius: 16px; }
+.mode { min-height: 3.4rem; padding: 0.5rem 1rem; border: 0; border-radius: 12px; background: transparent; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.mode[aria-pressed="true"] { background: var(--blueprint); color: #fff; }
+.notice { padding: 0.8rem 1rem; margin-block: 0.75rem; background: #fff7e6; color: #6b4000; border-radius: var(--radius-control); font-weight: 500; }
+.tag-demo { display: inline-block; margin-block: 0.5rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--sky); color: var(--blueprint-deep); font-size: 0.85rem; font-weight: 700; }
+.progress { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; counter-reset: s; }
+.progress li { counter-increment: s; padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; }
+.progress li::before { content: counter(s) ". "; }
+.progress li[aria-current] { background: var(--blueprint); color: #fff; }
+.wizard { display: grid; gap: 1rem; }
+.step-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 0.75rem; align-items: end; }
+.step-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.step-fields:has(> .preview) { grid-template-columns: minmax(0, 1fr); }
+.wizard-actions, .owner-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.wizard-actions .btn { min-height: 2.9rem; }
+.field-error { color: var(--danger); font-weight: 600; }
+.field-error:empty { display: none; }
+.preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; border: 1px solid var(--sky); border-radius: 14px; overflow: hidden; }
+.preview img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.preview-body { display: grid; gap: 0.25rem; padding: 1rem; align-content: start; }
+.estimate, .breakdown { display: grid; gap: 0.5rem; margin: 0; }
+.estimate-row { padding: 0.75rem 0; border-bottom: 1px solid var(--sky); }
+.estimate dd, .breakdown dd { margin: 0; }
+.estimate dt { font-weight: 600; }
+.estimate-value { font-size: 1.4rem; font-weight: 800; color: var(--blueprint); }
+.breakdown { max-width: 26rem; margin-block: 0.75rem; }
+.breakdown div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--sky); padding-bottom: 0.3rem; }
+.sheet-grid, .owner-grid, .safe-grid, .two-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.safe-grid { padding: 0; list-style: none; }
+.safe-grid li, .owner-card { padding: 1.1rem; border: 1px solid var(--sky); border-radius: 14px; background: var(--paper); }
+.safe-grid li { border-top: 4px solid var(--cobalt); }
+.safe-grid h3 { font-size: 1.05rem; }
+.two-sides .how-steps { grid-template-columns: minmax(0, 1fr); }
+.limits { margin-top: 1rem; }
+#visit { display: grid; gap: 1rem; justify-items: start; }
+.owner-card { display: grid; gap: 0.6rem; justify-items: start; align-content: start; }
+.status { padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.status-live { background: #e3f5ea; color: #0c5436; }
+.status-paused { background: #eceff4; color: #3c4a63; }
+.status-visits { background: #fff7e6; color: #6b4000; }
+.spark { width: 100%; max-width: 15rem; fill: var(--cobalt); }
+.win { display: block; width: fit-content; margin-top: 0.3rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--success); color: #fff; font-size: 0.75rem; }

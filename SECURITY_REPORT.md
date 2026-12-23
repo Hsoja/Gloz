@@ -1,8 +1,59 @@
 # Security report
 
+## 2026-12-22 · `feat/fase-3-pulido` (rentals only, phase 3)
+
+**Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Built on phase 2; scope: `demo/` and its tests. The Flask app is unchanged. Pre-release re-audit done on 2026-12-22.
+
+| Check | Result |
+| --- | --- |
+| `pytest` (adds rentals-only wording and page-order test), `node --test` (11; the mortgage test went with the calculator) | ✅ Pass |
+| Chromium end to end at 390x664, 390x844, 768x1024, 1280x900 (338 checks: modes, search, filters, chips, counter, detail, compare, links, XSS payload, console, external requests) | ✅ Pass |
+| axe-core, all pages, owner view and filter sheet | ✅ No violations |
+| `semgrep`, `bandit`, `pip-audit`, `gitleaks` (history and `dist/`), `scan_exposed_files.sh`, banned-API search in `dist/` | ✅ Pass |
+| OWASP ZAP (tool could not be obtained: blocked by the session's permission check), Firefox, Safari, physical devices, screen reader | ⚪ Not verified |
+
+No new dependencies, network calls, storage keys or third-party assets. CSP unchanged. Filter chips are painted with `textContent`. Diff reviewed by the author only.
+
+Pre-release checks: local `/.env`, `/.env.backup`, `/db.sql`, `/.git/config` → 404; hostile URL values are ignored or shown as text; storage holds only listing ids, no cookies; the framed page hides itself.
+
+27 points (MODE A): Yes 11 · No 1 · Not verified 0 · N/A 15.
+
+| Points | Result | Evidence |
+| --- | --- | --- |
+| 02, 11, 24 secrets and history | Yes | `gitleaks` on history and `dist/` |
+| 04 HTTPS | Yes | only external link is `https://` |
+| 06, 07 validation, XSS | Yes | hostile URL and search values in Chromium |
+| 14 headers | **No** (medium) | CSP by `<meta>`; GitHub Pages cannot set `X-Frame-Options`; anti-frame script used |
+| 21, 22 packages | Yes | `pip-audit`; no dependency added |
+| 23 exposed files | Yes | 404 locally, `scan_exposed_files.sh` |
+| 26, 27 review and report | Yes | diff reviewed by the author only; this file |
+| 01, 03, 05, 08-10, 12, 13, 15-20, 25 | N/A | no server; no leaked key |
+
+Residual risks D1 and D2 below still apply.
+
+### Header mitigation on Cloudflare Pages (same day)
+
+`demo/build.py` now writes a `_headers` file and the Cloudflare Pages project `hsoja-gloz` builds the demo from GitHub. Preview `feat-fase-3-pulido.hsoja-gloz.pages.dev`: Mozilla HTTP Observatory **A+ (135/100, 12/12)**, so point 14 passes **on the Cloudflare address**. `hsoja.github.io/Gloz/` still cannot send these headers. This scan checks headers only and does not replace OWASP ZAP, which stays not verified. Pushes did not trigger builds on their own, so deployments are started through the Cloudflare API. Pre-release fix: unknown paths such as `/.env` returned the home page with status 200; a `404.html` now answers them. All local scanners and 338 browser checks passed again. OWASP ZAP remains not verified, disclosed to the owner before release.
+
+## 2026-12-22 · `feat/fase-2-rentas` (rental demo, phase 2)
+
+**Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Scope: `demo/`, its tests and one CI line that runs the new test. Released through PR #15 to Cloudflare Pages (`hsoja-gloz.pages.dev`) at the owner's request. GitHub Pages (`gh-pages`) is unchanged.
+
+| Check | Result |
+| --- | --- |
+| `pytest`, `node --test demo/tests/*.test.js` (12) | ✅ Pass |
+| Chromium end to end, 1280 and 390 px (105 checks) | ✅ Pass |
+| axe-core, all pages and the owner view | ✅ No violations |
+| `semgrep`, `bandit`, `pip-audit`, `gitleaks` (history), `scan_exposed_files.sh` | ✅ Pass |
+| OWASP ZAP, Firefox, Safari, physical devices, screen reader | ⚪ Not verified |
+
+The simulator, visit, example income and owner panel live in memory only. The simulator has no free-text, file, e-mail or phone fields. No new dependencies, network calls or third-party assets. Diff reviewed by the author only.
+
+27 points (MODE A): Yes 11 · No 1 (14: no `X-Frame-Options`/`nosniff` control on GitHub Pages) · N/A 15 (server). Residual risks D1 and D2 below still apply.
+
 ## 2026-12-22 · `feat/demo-ux-es` (static demo: Spanish UI, filters, map, compare)
 
-**Verdict: 🟡 Approved with risks.** No high findings. Scope: `demo/` and its test; the Flask app is unchanged. MODE A (static, no backend). Not merged and not published.
+**Verdict: 🟡 Approved with risks.** No high findings. Scope: `demo/` and its test; the Flask app is unchanged. MODE A (static, no backend). Later merged (#14) and published on 2026-12-22.
 
 | Check | Result |
 | --- | --- |
