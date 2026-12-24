@@ -2,33 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Gloz: demo para buscar, filtrar y comparar casas ficticias.">
-  <title>Comparar | Gloz demo</title>
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/gloz.css">
-  <link rel="stylesheet" href="css/demo.css">
-  <script src="js/guard.js"></script>
-  <script src="js/data.js" defer></script>
-  <script src="js/logic.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <title>Gloz se mudó</title>
+  <script src="/Gloz/redirect.js"></script>
+  <meta http-equiv="refresh" content="2; url=https://hsoja-gloz.pages.dev/compare.html">
 </head>
-<body data-page="compare">
-  <a class="skip-link" href="#main">Saltar al contenido</a>
-  <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="index.html"><span class="brand-word">Gloz</span></a>
-    <nav class="demo-nav" aria-label="Principal"><a href="index.html">Casas</a><a href="compare.html" aria-current=page>Comparar</a><a href="agents.html">Para agentes</a><a href="https://github.com/Hsoja/Gloz" target="_blank" rel="noopener noreferrer">Código</a></nav>
-  </div></header>
-  <main id="main" class="shell demo-main">
-<noscript><p>Esta demo necesita JavaScript.</p></noscript>
-<p id="live" class="live" role="status"></p>
-<h1 class="title-lg">Comparar casas</h1><p class="muted">Hasta 3 casas lado a lado.</p><form id="pick" class="compare-form"><div class="field"><label for="add">Agregar casa</label><select id="add" name="add"></select></div><button id="clear" type="button" class="btn btn-outline">Vaciar comparador</button><button id="clear-favorites" type="button" class="btn btn-quiet">Borrar favoritos</button></form><div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Tabla comparativa"><table id="table" class="compare"></table></div><p id="nothing">Aún no hay casas. Elige una arriba o usa el botón Comparar en la lista.</p>
-  </main>
-  <footer class="site-footer"><div class="shell">
-    <p>Demo con casas ficticias. Sin cuentas, sin pagos, ningún dato se envía a ningún servidor.</p>
-    <p class="footer-small">Proyecto de portafolio: ninguna propiedad está en venta o renta. Tus favoritos son solo identificadores de casas guardados en este navegador. GitHub, que aloja el sitio, puede registrar direcciones IP.</p>
-  </div></footer>
+<body>
+  <p>La demo de Gloz ahora está en <a href="https://hsoja-gloz.pages.dev/compare.html" rel="noopener noreferrer">hsoja-gloz.pages.dev</a>.</p>
 </body>
 </html>
