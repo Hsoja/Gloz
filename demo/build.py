@@ -14,7 +14,7 @@ SRC = ROOT / "demo" / "src"
 sys.path.insert(0, str(ROOT))
 
 from app import listings as catalogue  # noqa: E402
-from demo.demo_data import EXTRAS, KINDS, RENT, TITLES  # noqa: E402
+from demo.demo_data import EXTRAS, KINDS, RENT, SQFT, TITLES  # noqa: E402
 from demo.rental_data import OWNER_UNITS, RENTALS  # noqa: E402
 
 CSP = (
@@ -27,6 +27,8 @@ ZONES = {
     "Guelph": ["Zona Río", "Zona Molino", "Zona Parque"],
     "Toronto": ["Zona Lago", "Zona Oeste", "Zona Financiera"],
 }
+MIN_RENTS = (2_000, 2_500, 3_000, 3_500, 4_000, 5_000)
+MAX_RENTS = MIN_RENTS + (8_000,)
 NOTICE = "Demo con departamentos ficticios. Sin cuentas, sin pagos, ningún dato se envía a ningún servidor."
 
 
@@ -99,9 +101,8 @@ def chips(legend: str, name: str, choices) -> str:
     return f'<fieldset class="chips"><legend>{legend}</legend>{inner}</fieldset>'
 
 
-def slider(name: str, label: str, value: int) -> str:
-    return (f'<div class="field"><label for="{name}Slider">{label} <output id="{name}Label" for="{name}Slider"></output></label>'
-            f'<input id="{name}Slider" type="range" min="0" max="100" step="1" value="{value}"></div>')
+def rent_options(empty: str, values) -> str:
+    return options([("", empty)] + [(str(n), f"${n:,}") for n in values])
 
 
 def browse_page() -> str:
@@ -113,7 +114,7 @@ def browse_page() -> str:
         '<div class="search-bar">'
         + field("q", "¿Dónde? (barrio o nombre)", 'type="search" maxlength="60" placeholder="Uptown, King West…" autocomplete="off"')
         + select("city", "Ciudad", options([("", "Cualquiera")] + [(c, c) for c in catalogue.CITIES]))
-        + field("maxPrice", "Renta máxima al mes", 'type="number" inputmode="numeric" min="1" max="20000000" placeholder="Sin límite"')
+        + select("maxPrice", "Renta máxima al mes", rent_options("Sin límite", MAX_RENTS))
         + '<button class="btn btn-primary" type="submit">Buscar</button></div>'
     )
     sheet = (
@@ -126,7 +127,7 @@ def browse_page() -> str:
         + '<fieldset class="chips"><legend>Extras</legend>'
         + chip("checkbox", "furnished", "1", "Amueblado") + chip("checkbox", "pets", "1", "Mascotas")
         + chip("checkbox", "parking", "1", "Estacionamiento") + "</fieldset>"
-        + '<fieldset class="sliders"><legend>Rango de renta</legend>' + slider("min", "Mínimo:", 0) + slider("max", "Máximo:", 100) + "</fieldset>"
+        + select("minPrice", "Renta mínima al mes", rent_options("Sin mínimo", MIN_RENTS))
         + select("sort", "Ordenar", options((("", "Destacadas"), ("price_asc", "Renta: menor a mayor"), ("price_desc", "Renta: mayor a menor"))))
         + '<div class="sheet-actions"><button id="clear-filters" type="button" class="btn btn-quiet">Limpiar filtros</button>'
         '<button id="apply-filters" type="button" class="btn btn-primary">Ver depas</button></div></div>'
@@ -138,11 +139,11 @@ def browse_page() -> str:
         '<button id="clear-empty" type="button" class="btn btn-primary">Limpiar filtros</button></div>'
     )
     results = (
-        '<div id="results-head" class="results-head"><h2 class="title"><span id="count" role="status"></span></h2></div>'
-        '<div class="explore"><div><div id="results" class="card-grid"></div>' + empty + "</div>"
-        '<aside class="map-box" aria-labelledby="map-title"><h2 id="map-title" class="title-sm">Mapa ilustrativo</h2>'
+        '<div id="results-head" class="results-head"><h2 class="title"><span id="count" role="status"></span></h2><p class="fine-print">Precios en CAD</p></div>'
+        '<div class="explore"><details id="map-box" class="map-box"><summary><h2 class="title-sm">Mapa ilustrativo</h2></summary>'
         '<svg id="map" viewBox="0 0 600 360" role="group" aria-label="Mapa ilustrativo con los depas"></svg>'
-        '<p class="fine-print">No es un mapa real: ubicaciones y distancias son inventadas. Toca un pin para resaltar el depa.</p></aside></div>'
+        '<p class="fine-print">No es un mapa real: ubicaciones y distancias son inventadas. Toca un pin para resaltar el depa.</p></details>'
+        '<div><div id="results" class="card-grid"></div>' + empty + "</div></div>"
         '<div id="tray" class="tray" hidden><span id="tray-text"></span><a class="btn btn-light btn-small" href="#comparar">Ver comparación</a></div>'
     )
     search = ('<form id="filters" class="finder" aria-label="Buscar depas"><span id="explorar" class="anchor"></span>'
@@ -154,7 +155,7 @@ def browse_page() -> str:
         '<button type="button" id="mode-owner" class="mode" aria-pressed="false" aria-controls="view-owner">Quiero rentar mi depa</button></div>'
     )
     return (hero + modes + f'<div id="view-search">{search}</div><div id="view-owner" hidden>{owner_view()}</div>'
-            + how_section() + scam_section() + idea_section())
+            + scam_section() + idea_section())
 
 
 def step(title: str, body: str) -> str:
@@ -233,8 +234,7 @@ def idea_section() -> str:
             + column("Si pones en renta", ("Describes tu depa paso a paso.", "Revisas la renta sugerida y tus cuentas.",
                                            "Sigues el interés desde tu panel."))
             + '</div><div class="notice limits"><h3 class="title-sm">Límites actuales</h3><p>Hoy es una demo. Una versión real necesitaría verificación de identidad, '
-            'contratos, pagos seguros con proveedores especializados y cumplimiento legal. Nada de eso está activo aquí.</p></div>'
-            f'<p class="fine-print">{NOTICE} Tus favoritos son identificadores ficticios guardados solo en tu navegador.</p></section>')
+            'contratos, pagos seguros con proveedores especializados y cumplimiento legal. Nada de eso está activo aquí.</p></div></section>')
 
 
 # Response headers for hosts that read a _headers file (Cloudflare Pages). GitHub Pages ignores it.
@@ -270,21 +270,12 @@ NOT_FOUND = f"""<!DOCTYPE html>
 def compare_section(heading: str) -> str:
     return (
         f'<section id="comparar" class="section-flush" aria-labelledby="compare-title"><{heading} id="compare-title" class="title">Comparar depas</{heading}>'
-        '<p class="muted">Hasta 3 depas lado a lado.</p><form id="pick" class="compare-form">'
+        '<p class="muted">Hasta 3 depas lado a lado. Precios ficticios en CAD.</p><form id="pick" class="compare-form">'
         + select("add", "Agregar depa", "").replace('id="f-add"', 'id="add"').replace('for="f-add"', 'for="add"')
         + '<button id="clear" type="button" class="btn btn-outline">Vaciar comparador</button>'
         '<button id="clear-favorites" type="button" class="btn btn-quiet">Borrar favoritos</button></form>'
         '<div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Tabla comparativa"><table id="table" class="compare"></table></div>'
         '<p id="nothing" class="notice">Tu comparador está vacío. Elige un depa arriba o usa el botón Comparar en las tarjetas.</p></section>'
-    )
-
-
-def how_section() -> str:
-    return (
-        '<section id="como" class="section-flush" aria-labelledby="how-title"><h2 id="how-title" class="title">Cómo funciona Gloz</h2><ol class="how-steps">'
-        "<li><h3>Busca</h3><p>Escribe una zona o usa los filtros. Todo se filtra en tu navegador.</p></li>"
-        "<li><h3>Guarda</h3><p>Marca con el corazón los depas que te gusten.</p></li>"
-        "<li><h3>Compara</h3><p>Pon hasta 3 depas lado a lado, con su costo total al mes.</p></li></ol></section>"
     )
 
 
@@ -304,7 +295,7 @@ def pages() -> dict[str, str]:
         + field("income", "Ingreso mensual de ejemplo (opcional)", 'type="number" min="1" max="1000000" aria-describedby="income-note"')
         + '</form><p id="income-note" class="fine-print">El ingreso no se guarda ni se envía: se usa solo en esta pantalla y se borra al recargar.</p>'
         '<dl id="breakdown" class="breakdown"></dl><p id="total" class="price price-lg" role="status"></p><p id="share" role="status"></p>'
-        '<p class="fine-print">Cifras ficticias. El depósito se reparte entre los meses del plazo para comparar; en la práctica se paga al inicio.</p></section>'
+        '<p class="fine-print">Cifras ficticias en CAD. El depósito se reparte entre los meses del plazo para comparar; en la práctica se paga al inicio.</p></section>'
         '<section class="section-flush" aria-labelledby="sheet-title"><h2 id="sheet-title" class="title">Ficha del depa</h2><p id="terms"></p>'
         '<div class="sheet-grid"><div><h3 class="title-sm">Incluye</h3><ul id="includes"></ul></div><div><h3 class="title-sm">No incluye</h3><ul id="excludes"></ul></div>'
         '<div><h3 class="title-sm">Reglas</h3><ul id="rules"></ul></div><div><h3 class="title-sm">Requisitos de ejemplo</h3><ul id="requirements"></ul></div>'
@@ -357,7 +348,7 @@ def pages() -> dict[str, str]:
 
 def demo_homes() -> list[dict]:
     return [{**asdict(h), **EXTRAS[h.id], "deal": "rent", "price": RENT.get(h.id, h.price),
-             "title": TITLES.get(h.id, h.title), "rental": RENTALS[h.id]} for h in catalogue.LISTINGS]
+             "title": TITLES.get(h.id, h.title), "sqft": SQFT.get(h.id, h.sqft), "rental": RENTALS[h.id]} for h in catalogue.LISTINGS]
 
 
 def build(out: Path) -> None:

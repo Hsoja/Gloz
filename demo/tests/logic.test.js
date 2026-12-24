@@ -31,10 +31,6 @@ test("area and price per square metre", () => {
   assert.equal(L.squareMetres(1000), 93);
   assert.equal(L.pricePerM2({ price: 930000, sqft: 1000 }), 10000);
 });
-test("slider steps are sorted and per deal", () => {
-  assert.deepEqual(L.priceSteps(homes, ""), [100, 500]);
-  assert.deepEqual(L.priceSteps(homes, "sale"), [500]);
-});
 test("only known ids survive, from URL or storage", () => {
   assert.deepEqual(L.knownIds(homes, ["a", "a", "zz", "<script>", "b"], 3), ["a", "b"]);
   assert.deepEqual(L.knownIds(homes, { not: "a list" }, 3), []);

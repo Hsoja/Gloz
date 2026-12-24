@@ -4,6 +4,9 @@
   var R = window.GlozRental, L = window.GlozLogic, HOMES = window.GLOZ_HOMES, KINDS = window.GLOZ_KINDS;
   var FAV_KEY = "gloz-demo-shortlist"; // localStorage: fictional home ids only
   var CMP_KEY = "gloz-demo-compare";   // sessionStorage: ids only, gone when the tab closes
+  var FILTER_KEY = "gloz-demo-filters"; // sessionStorage: picks from lists and buttons, never typed text
+  var SAVED_LISTS = ["city", "minPrice", "maxPrice", "beds", "baths", "kind", "sort"];
+  var SAVED_BOXES = ["furnished", "pets", "parking"];
   var params = new URLSearchParams(location.search);
   var page = document.body.getAttribute("data-page");
   var memory = {};
@@ -118,7 +121,7 @@
     media.append(heartButton(h));
     var body = el("div", "home-card-body");
     var title = el("h3", "home-card-title"), a = el("a", "", h.title); a.href = link(h); title.append(a);
-    body.append(el("p", "price", price(h)), el("p", "per-m2", perM2(h)), title, el("p", "place", place(h)),
+    body.append(el("p", "price", price(h)), el("p", "total-cost", "Total estimado: " + money(R.monthlyCost(h, 12).total) + " al mes"), title, el("p", "place", place(h)),
       el("p", "muted", beds(h) + " · " + baths(h) + " · " + m2(h)),
       el("p", "fine-print", published(h)), compareButton(h, onCompare));
     article.append(media, body);
@@ -158,33 +161,38 @@
 
   function browse() {
     var form = $("filters"), fields = form.elements;
-    var minSlider = $("minSlider"), maxSlider = $("maxSlider"), sheet = $("sheet"), opener = $("open-filters");
-    var steps = [], refreshCompare = null;
+    var sheet = $("sheet"), opener = $("open-filters"), mapBox = $("map-box");
+    var phone = window.matchMedia("(max-width: 760px)"), stacked = window.matchMedia("(max-width: 960px)"), refreshCompare = null;
 
-    function values() {
-      var data = Object.fromEntries(new FormData(form));
-      var min = Number(minSlider.value);
-      if (min > 0) data.minPrice = steps[min];
-      return data;
+    function values() { return Object.fromEntries(new FormData(form)); }
+    // A value is applied only if the list or button group already offers it.
+    function choose(name, value) {
+      var field = fields[name], list = field instanceof RadioNodeList ? Array.from(field) : Array.from(field.options);
+      var found = list.find(function (item) { return item.value === value; });
+      if (!found) return;
+      if (field instanceof RadioNodeList) found.checked = true; else field.value = value;
     }
-    function labels() {
-      var max = L.number(fields.maxPrice.value, 1, 20000000, null);
-      $("minLabel").textContent = money(steps[Number(minSlider.value)]);
-      $("maxLabel").textContent = max === null ? "Sin límite" : money(max);
-      minSlider.setAttribute("aria-valuetext", $("minLabel").textContent);
-      maxSlider.setAttribute("aria-valuetext", $("maxLabel").textContent);
+    function save() {
+      var kept = {};
+      SAVED_LISTS.forEach(function (n) { kept[n] = fields[n].value; });
+      SAVED_BOXES.forEach(function (n) { kept[n] = fields[n].checked; });
+      write("sessionStorage", FILTER_KEY, kept);
     }
-    function sliderFromInput() {
-      var max = L.number(fields.maxPrice.value, 1, 20000000, null);
-      var i = steps.length - 1;
-      while (max !== null && i > 0 && steps[i] > max) i--;
-      maxSlider.value = i;
+    function restore() {
+      var kept = read("sessionStorage", FILTER_KEY);
+      if (!kept || typeof kept !== "object") return;
+      SAVED_LISTS.forEach(function (n) { if (typeof kept[n] === "string") choose(n, kept[n]); });
+      SAVED_BOXES.forEach(function (n) { fields[n].checked = kept[n] === true; });
     }
-    function resetSliders() {
-      steps = L.priceSteps(HOMES, "");
-      minSlider.max = maxSlider.max = steps.length - 1;
-      minSlider.value = 0;
-      sliderFromInput();
+    // Links can name a city, a search and a maximum rent.
+    function fromLink() {
+      if (params.get("q")) fields.q.value = params.get("q").slice(0, 60);
+      if (params.get("city")) choose("city", params.get("city"));
+      var max = L.number(params.get("maxPrice"), 1, 20000000, null);
+      if (max === null) return;
+      var list = fields.maxPrice;
+      if (!Array.from(list.options).some(function (o) { return o.value === String(max); })) list.add(new Option(money(max), String(max)));
+      list.value = String(max);
     }
     function tray() {
       var n = compared().length;
@@ -200,9 +208,9 @@
       $("results").replaceChildren.apply($("results"), found.map(function (h, i) { return card(h, i, tray); }));
       $("empty").hidden = !!found.length;
       drawMap(found);
-      labels();
       activeFilters();
       tray();
+      save();
     }
     // One removable chip per active filter; the sort order is not a filter.
     function activeFilters() {
@@ -217,9 +225,8 @@
       }
       if (fields.q.value.trim()) add("“" + fields.q.value.trim() + "”", blank("q"));
       if (fields.city.value) add(fields.city.value, blank("city"));
-      if (Number(minSlider.value) > 0) add("Desde " + money(steps[Number(minSlider.value)]), function () { minSlider.value = 0; });
-      if (L.number(fields.maxPrice.value, 1, 20000000, null) !== null)
-        add("Hasta " + money(Number(fields.maxPrice.value)), function () { fields.maxPrice.value = ""; sliderFromInput(); });
+      if (fields.minPrice.value) add("Desde " + money(Number(fields.minPrice.value)), blank("minPrice"));
+      if (fields.maxPrice.value) add("Hasta " + money(Number(fields.maxPrice.value)), blank("maxPrice"));
       if (fields.beds.value) add(fields.beds.value + "+ recámaras", blank("beds"));
       if (fields.baths.value) add(fields.baths.value + "+ baños", blank("baths"));
       if (fields.kind.value) add(KINDS[fields.kind.value], blank("kind"));
@@ -241,41 +248,30 @@
     }
     function clear() {
       form.reset();
-      resetSliders();
       draw();
     }
+    // Phones get a bottom sheet that holds the focus; wider screens unfold the filters in place.
     function openSheet(open) {
       sheet.classList.toggle("is-open", open);
       document.body.classList.toggle("sheet-open", open);
       opener.setAttribute("aria-expanded", String(open));
-      (open ? $("close-filters") : opener).focus();
+      if (phone.matches) (open ? $("close-filters") : opener).focus();
     }
 
-    ["q", "city"].forEach(function (n) { if (params.get(n)) fields[n].value = params.get(n).slice(0, 60); });
-    var asked = L.number(params.get("maxPrice"), 1, 20000000, null);
-    if (asked !== null) fields.maxPrice.value = asked;
-    resetSliders();
-    form.addEventListener("input", function (e) {
-      if (e.target === fields.maxPrice) sliderFromInput();
-      else if (e.target === maxSlider) {
-        if (Number(maxSlider.value) < Number(minSlider.value)) minSlider.value = maxSlider.value;
-        fields.maxPrice.value = Number(maxSlider.value) === steps.length - 1 ? "" : steps[maxSlider.value];
-      } else if (e.target === minSlider && Number(minSlider.value) > Number(maxSlider.value)) {
-        maxSlider.value = minSlider.value;
-        fields.maxPrice.value = steps[maxSlider.value];
-      }
-      draw();
-    });
+    restore();
+    fromLink();
+    mapBox.open = !stacked.matches;
+    form.addEventListener("input", draw);
     form.addEventListener("submit", function (e) {
       e.preventDefault(); draw(); $("results-head").scrollIntoView();
     });
     $("clear-filters").addEventListener("click", clear);
     $("clear-empty").addEventListener("click", function () { clear(); $("f-q").focus(); });
-    opener.addEventListener("click", function () { openSheet(true); });
+    opener.addEventListener("click", function () { openSheet(!sheet.classList.contains("is-open")); });
     $("close-filters").addEventListener("click", function () { openSheet(false); });
     $("apply-filters").addEventListener("click", function () { openSheet(false); });
     document.addEventListener("keydown", function (e) {
-      if (!sheet.classList.contains("is-open")) return;
+      if (!phone.matches || !sheet.classList.contains("is-open")) return;
       if (e.key === "Escape") openSheet(false);
       if (e.key !== "Tab") return;
       var focusable = sheet.querySelectorAll("button, input, select");
@@ -284,9 +280,10 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     refreshCompare = compare(draw);
-    window.matchMedia("(min-width: 761px)").addEventListener("change", function (e) {
-      if (e.matches && sheet.classList.contains("is-open")) openSheet(false);
+    phone.addEventListener("change", function () {
+      if (sheet.classList.contains("is-open")) openSheet(false);
     });
+    stacked.addEventListener("change", function () { mapBox.open = !stacked.matches; });
     draw();
   }
 
