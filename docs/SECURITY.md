@@ -1,6 +1,6 @@
 # Security model
 
-How Gloz is protected and how to keep it that way. Current audit results are in [SECURITY_REPORT.md](../SECURITY_REPORT.md).
+How Gloz is protected and how to keep it that way. Audit detail is kept privately; see the public summary in [SECURITY_REPORT.md](../SECURITY_REPORT.md).
 
 ## Reporting a vulnerability
 
@@ -54,7 +54,7 @@ Rotate every 90 days, or immediately if a secret may have been exposed.
 2. **Close access:** rotate secrets and delete all rows in `sessions`.
 3. **Investigate:** check `logs/security.jsonl` using the request id from the error page.
 4. **Fix:** patch the cause and add a test that reproduces it.
-5. **Record:** add the finding to `SECURITY_REPORT.md`.
+5. **Record:** record the finding privately.
 
 Never rewrite Git history to hide an exposed secret without rotating it first: once pushed to a public repository, assume it has been copied.
 

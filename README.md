@@ -85,7 +85,7 @@ gloz/
 ├── requirements-lock.txt    Exact pinned versions
 ├── requirements-dev.txt     Test and audit tools
 ├── .env.example             Template for local configuration (no real values)
-└── SECURITY_REPORT.md       Latest audit results and findings
+└── SECURITY_REPORT.md       public security summary
 ```
 
 A deeper walkthrough of how a request flows through these modules is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -156,7 +156,7 @@ Gloz handles accounts and passwords, so it follows a security-by-default approac
 - **Privacy**: no analytics or third-party scripts, fonts are self-hosted, and the security log stores only salted hashes of IPs, never emails or passwords.
 - **Fail-closed configuration**: no default credentials, debug mode always off, and the app won't start with weak secrets.
 
-The threat model and controls are documented in [docs/SECURITY.md](docs/SECURITY.md), and the latest audit in [SECURITY_REPORT.md](SECURITY_REPORT.md).
+The threat model and controls are documented in [docs/SECURITY.md](docs/SECURITY.md), and the public summary in [SECURITY_REPORT.md](SECURITY_REPORT.md).
 
 ## Documentation
 
@@ -165,7 +165,7 @@ The threat model and controls are documented in [docs/SECURITY.md](docs/SECURITY
 - [Deployment](docs/DEPLOYMENT.md): running in production with Gunicorn and Caddy
 - [Business concept](docs/BUSINESS.md): who it is for and how it could earn money
 - [Credits](docs/CREDITS.md): photos and fonts
-- [Security report](SECURITY_REPORT.md): latest audit results
+- [Security report](SECURITY_REPORT.md): public summary
 
 ## Roadmap
 
