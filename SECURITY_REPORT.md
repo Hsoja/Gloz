@@ -1,8 +1,10 @@
 # Security report
 
-## 2026-12-23: ten improvements to the demo (branch `feat/demo-mejoras`, not merged)
+## 2026-12-23: ten improvements to the demo (PR #16)
 
-Verdict: 🟡 approved with risks, for preview only.
+Verdict: 🟡 approved with risks. The owner approved release if the security log gate was met: 27 points reviewed
+(Yes 12 · No 0 · Not verified 0 · N/A 15 on the Cloudflare address), full history free of secrets, no real data.
+OWASP ZAP remains not verified.
 
 | Check | Result |
 | --- | --- |
@@ -14,7 +16,7 @@ Verdict: 🟡 approved with risks, for preview only.
 | OWASP ZAP, Firefox, Safari, physical phone, screen reader | not verified |
 
 - New browser storage: `gloz-demo-filters` (sessionStorage) keeps only values the lists and buttons offer. The search text is never stored.
-- `demo/redirect.py` builds a redirect to the Cloudflare site with a fixed target. It is **not published**.
+- `demo/redirect.py` builds a redirect to the Cloudflare site with a fixed target. It replaces only the HTML pages of the old address.
 - New CI dependencies, pinned: `playwright` 1.66.1 and `axe-core` 4.14.1 (lockfile, install scripts off).
 - Checklist: the Phase 3 table below still applies; no server, secrets, accounts or external calls were added.
 
