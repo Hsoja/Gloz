@@ -10,9 +10,20 @@ Gloz lets people browse houses, condos and lofts for sale or rent in Waterloo, K
 
 ## Static demo
 
-`python demo/build.py` builds a read-only version in `demo/dist` for GitHub Pages: browse, shortlist, compare, payment estimate, listing preview and a revenue scenario. No accounts, server or external calls.
+**Live: [hsoja-gloz.pages.dev](https://hsoja-gloz.pages.dev/)** (Spanish, fictional rentals in CAD, hosted on Cloudflare Pages with security headers).
+
+The demo is rentals only and differs from the Flask app described below: filters, favourites, comparison, total monthly cost, a simulated owner listing and a business scenario. It has no accounts, server, API or external calls.
+
+```bash
+python demo/build.py                       # writes demo/dist
+(cd demo/tests && npm ci)                  # axe-core, for the accessibility checks
+pip install -r requirements-browser.txt && playwright install chromium
+python demo/tests/browser_check.py         # flows, layout, hostile input, accessibility
+```
 
 ## Features
+
+These describe the Flask application.
 
 - 🔎 **Search and filters**: by neighbourhood, buy or rent, city, home type, bedrooms and maximum price, with sorting. Filtering happens on the server, so every search has a shareable URL.
 - 🏡 **Listing pages** with photos, key specs, features and a fact sheet.
@@ -40,7 +51,7 @@ Gloz lets people browse houses, condos and lofts for sale or rent in Waterloo, K
 | Database | SQLite (parameterized queries only) |
 | Auth | Argon2id (`argon2-cffi`), hashed server-side session tokens, double-submit CSRF tokens |
 | Frontend | Semantic HTML, custom CSS (no framework), vanilla JavaScript, self-hosted variable fonts |
-| Testing & QA | pytest (76 tests), Bandit, pip-audit, Semgrep, Gitleaks, Playwright (manual browser checks) |
+| Testing & QA | pytest (76 tests), Bandit, pip-audit, Semgrep, Gitleaks, Playwright and axe-core browser checks of the static demo |
 | CI | GitHub Actions with pinned action SHAs and read-only permissions, Dependabot |
 | Deploy | Gunicorn behind Caddy (automatic HTTPS) |
 

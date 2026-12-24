@@ -53,8 +53,8 @@ def test_the_demo_is_rentals_only_and_keeps_the_page_order(tmp_path):
     for word in (r"\bcasas?\b", r"\bcompr(a|ar|as)\b", r"\bventa\b", r"hipoteca", r"enganche"):
         assert not re.search(word, text, re.IGNORECASE), word
     html = (tmp_path / "index.html").read_text()
-    order = ['class="display"', 'class="modes"', 'class="search-bar"', 'id="sheet"', 'id="results"',
-             'id="comparar"', 'id="como"', 'id="estafas"', 'id="idea"', "<footer"]
+    order = ['class="display"', 'class="modes"', 'class="search-bar"', 'id="sheet"', 'id="map-box"', 'id="results"',
+             'id="comparar"', 'id="estafas"', 'id="idea"', "<footer"]
     positions = [html.index(mark) for mark in order]
     assert positions == sorted(positions)
 
@@ -66,3 +66,13 @@ def test_security_headers_are_published_for_cloudflare(tmp_path):
         assert line in headers
     assert "unsafe" not in headers
     assert "Página no encontrada" in (tmp_path / "404.html").read_text()
+
+
+def test_the_old_address_only_redirects_to_the_fixed_site(tmp_path):
+    module = runpy.run_path(str(BUILD.with_name("redirect.py")))
+    module["build"](tmp_path)
+    for name in module["PAGES"]:
+        html = (tmp_path / name).read_text()
+        assert "default-src 'none'" in html and 'url=https://hsoja-gloz.pages.dev/' in html
+    script = (tmp_path / "redirect.js").read_text()
+    assert 'location.replace("https://hsoja-gloz.pages.dev/" + known' in script

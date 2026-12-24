@@ -1,5 +1,25 @@
 # Security report
 
+## 2026-12-23: ten improvements to the demo (PR #16)
+
+Verdict: 🟡 approved with risks. The owner approved release if the security log gate was met: 27 points reviewed
+(Yes 12 · No 0 · Not verified 0 · N/A 15 on the Cloudflare address), full history free of secrets, no real data.
+OWASP ZAP remains not verified.
+
+| Check | Result |
+| --- | --- |
+| pytest, `node --test` | pass |
+| `demo/tests/browser_check.py` (flows, hostile URL and storage values, axe; Chromium) | 383 / 383 |
+| Semgrep (Python and JavaScript), Bandit | 0 findings |
+| pip-audit, npm audit | no known vulnerabilities |
+| `scripts/scan_exposed_files.sh`, gitleaks (history) | pass |
+| OWASP ZAP, Firefox, Safari, physical phone, screen reader | not verified |
+
+- New browser storage: `gloz-demo-filters` (sessionStorage) keeps only values the lists and buttons offer. The search text is never stored.
+- `demo/redirect.py` builds a redirect to the Cloudflare site with a fixed target. It replaces only the HTML pages of the old address.
+- New CI dependencies, pinned: `playwright` 1.66.1 and `axe-core` 4.14.1 (lockfile, install scripts off).
+- Checklist: the Phase 3 table below still applies; no server, secrets, accounts or external calls were added.
+
 ## 2026-12-22 · `feat/fase-3-pulido` (rentals only, phase 3)
 
 **Verdict: 🟡 Approved with risks.** No high findings. MODE A (static, no backend). Built on phase 2; scope: `demo/` and its tests. The Flask app is unchanged. Pre-release re-audit done on 2026-12-22.

@@ -33,14 +33,6 @@
     return out;
   }
 
-  // Distinct prices, ascending: the stops of the price sliders.
-  function priceSteps(homes, deal) {
-    return homes.filter(function (h) { return !deal || h.deal === deal; })
-      .map(function (h) { return h.price; })
-      .sort(function (a, b) { return a - b; })
-      .filter(function (p, i, all) { return i === 0 || p !== all[i - 1]; });
-  }
-
   // Keeps only known ids, without duplicates.
   function knownIds(homes, ids, limit) {
     var out = [];
@@ -58,7 +50,7 @@
   }
 
   var api = { MAX_COMPARE: MAX_COMPARE, number: number, squareMetres: squareMetres, pricePerM2: pricePerM2,
-    filterHomes: filterHomes, priceSteps: priceSteps,
+    filterHomes: filterHomes,
     knownIds: knownIds, revenue: revenue };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GlozLogic = api;

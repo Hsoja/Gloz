@@ -14,7 +14,7 @@ EXTRAS = {
         4, 105, 85, False, True, True,
         "Depa amplio con muros de vidrio, terraza con alberca y un espacio abierto que sale directo al jardín.",
         "Edificio blanco de dos pisos con muros de vidrio y terraza con alberca bajo un cielo azul",
-        ["Alberca climatizada", "Cochera doble", "Estudio para trabajar", "Bomba de calor"]),
+        ["Alberca climatizada", "Dos lugares de estacionamiento", "Estudio para trabajar", "Bomba de calor"]),
     "valley-view-suite": _extra(
         19, 345, 75, False, False, True,
         "Departamento esquinero en el último piso, con sala soleada y terraza privada frente al valle.",
@@ -29,7 +29,7 @@ EXTRAS = {
         33, 405, 130, False, True, True,
         "Depa en un edificio de piedra de 1890 restaurado, con ventanales, jardín y fuente.",
         "Edificio histórico de piedra con ventanales y una fuente en el jardín delantero",
-        ["Patrimonio histórico", "Biblioteca", "Cava", "Terreno de 2,000 m²"]),
+        ["Patrimonio histórico", "Biblioteca", "Cava", "Jardín con fuente"]),
     "coral-terrace": _extra(
         11, 500, 300, True, True, False,
         "Departamento de una recámara con balcón de vidrio y vista a la ciudad, cerca del paseo junto al lago.",
@@ -59,4 +59,6 @@ EXTRAS = {
 
 # The demo is rentals only: monthly rents and names for listings the Flask app offers for sale.
 RENT = {"pavilion-house": 6_900, "valley-view-suite": 2_650, "heritage-manor": 7_800, "gallery-loft": 3_600, "skyline-tower": 3_100}
+# Apartment-sized floor areas (165 and 210 m2) for the two listings that are houses in the Flask app.
+SQFT = {"pavilion-house": 1_776, "heritage-manor": 2_260}
 TITLES = {"pavilion-house": "Depa Pavilion", "cedar-townhouse": "Cedar Row Dúplex", "heritage-manor": "Ashgrove Heritage"}
