@@ -61,3 +61,9 @@ Never rewrite Git history to hide an exposed secret without rotating it first: o
 ## Security log
 
 `logs/security.jsonl`, one JSON object per line, rotated at 5 MB with 5 backups. Events: `signup`, `signup_duplicate`, `login_ok`, `login_failed`, `login_locked`, `logout`, `password_changed`, `password_change_failed`, `account_deleted`, `csrf_rejected`, `rate_limited`. Each event has a timestamp, request id, path and a salted hash of the IP.
+
+## Security log
+
+Bitácora de seguridad: privada
+
+The log is private. Report vulnerabilities through a private GitHub security advisory.
